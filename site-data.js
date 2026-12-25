@@ -14,7 +14,7 @@
 window.SITE = {
   brand: { name: 'Safart Tunisie', tagline: 'Discover Tunisia' },
   operator: { name: 'Tunisian Blue Sky' },
-  whatsapp: '21656977718',
+  whatsapp: '21656211844',
   invoiceEmail: 'invoice@safarttunisie.com',   // quotes and invoices are sent from this address
   showPrices: true,
   emailjs: { publicKey: 'ASkbpub2K3PzOM8Tt', service: 'service_rijmnsv', template: 'template_20g010c' },
