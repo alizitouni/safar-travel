@@ -749,7 +749,7 @@ $('inqForm').addEventListener('submit', async (ev) => {
   }
   if (mailOk || saveOk) {
     const first = esc(d.name.split(/\s+/)[0]);
-    $('formBox').innerHTML = '<div class="thanks" style="background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;"><h3>Thank you, ' + first + '.</h3><p>We have your inquiry. We will pass it to ' + esc(S.operator.name) + ' and come back to you by email at <b>' + esc(d.email) + '</b> with your quote.</p>' +
+    $('formBox').innerHTML = '<div class="thanks" style="background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;"><h3>Thank you, ' + first + '.</h3><p>We have your inquiry and will pass it to ' + esc(S.operator.name) + '. Once it has been reviewed and accepted, we will send your quote and invoice to <b>' + esc(d.email) + '</b> from <b>' + esc(S.invoiceEmail) + '</b>. If it does not arrive, check your spam folder.</p>' +
       '<a class="btn ghost" target="_blank" rel="noopener" href="' + waLink('Hello, I just sent an inquiry on your website. My name is ' + d.name + '.') + '">Message us on WhatsApp</a></div>';
   } else {
     btn.disabled = false; btn.textContent = 'Send my inquiry';
