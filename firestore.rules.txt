@@ -1,0 +1,38 @@
+// Add these two blocks INSIDE your existing
+//   match /databases/{database}/documents { ... }
+// Do not replace your whole rules file: the old admin panel still uses
+// other collections (chats, reviews, faqs) that you need to keep as they are.
+
+function isAdmin() {
+  // Put the email you use to sign in to admin.html.
+  return request.auth != null
+      && request.auth.token.email == 'YOUR-ADMIN-EMAIL@example.com';
+}
+
+// Inquiries sent from the website: anyone can add one, only you can read it.
+match /inquiries/{id} {
+  allow create: if request.resource.data.keys().hasOnly([
+        'name','email','destination','type','budget','message','status','createdAt',
+        'source','phone','country','region','consent','wishlist','partner',
+        'couponCode','redirectUrl'])
+    && request.resource.data.keys().hasAll(['name','email','status','createdAt','consent'])
+    && request.resource.data.name is string
+    && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+    && request.resource.data.email is string
+    && request.resource.data.email.size() <= 200
+    && request.resource.data.email.matches('.+@.+\\..+')
+    && request.resource.data.message is string
+    && request.resource.data.message.size() <= 3000
+    && request.resource.data.consent == true
+    && request.resource.data.status == 'new'
+    && request.resource.data.createdAt == request.time
+    && (!('wishlist' in request.resource.data)
+        || (request.resource.data.wishlist is list && request.resource.data.wishlist.size() <= 100));
+  allow read, update, delete: if isAdmin();
+}
+
+// Flyers from the older trip-builder: readable by link (by id), written by you.
+match /flyers/{id} {
+  allow get: if true;
+  allow list, create, update, delete: if isAdmin();
+}
