@@ -144,6 +144,23 @@ html,body{height:100%;overflow:hidden;background:var(--dark);color:var(--text);f
   .sidebar{width:100%;position:absolute;z-index:10;}
   .chat-panel{width:100%;}
 }
+/* TRIP FLYER APPROVAL */
+.appr{margin-top:14px;padding:16px;background:#0a0908;border:1px solid var(--border);}
+.appr-title{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;color:var(--gold);margin-bottom:12px;text-transform:uppercase;}
+.appr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.appr label{display:block;font-size:11px;color:var(--text-dim);margin-bottom:10px;}
+.appr input,.appr select,.appr textarea{display:block;width:100%;margin-top:4px;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 10px;font-size:13px;font-family:inherit;}
+.appr textarea{resize:vertical;}
+.appr-sub{font-size:11px;color:var(--text-dim);margin:4px 0 8px;}
+.appr-places{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin-bottom:14px;}
+.appr-places label{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:12px;color:var(--text);}
+.appr-places input{width:auto;margin-top:3px;}
+.appr-places small{display:block;color:var(--text-muted);font-size:10.5px;}
+.appr-msg{margin-top:10px;font-size:12px;line-height:1.8;}
+.appr-msg.ok{color:var(--gold-light);}
+.appr-msg.err{color:var(--red);}
+.appr-msg a{color:var(--gold);}
+@media(max-width:700px){.appr-grid,.appr-places{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -306,6 +323,20 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const WA_NUMBER = '21656977718';
+
+// Escapes text that visitors typed before it is shown in the panel.
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inqCache = {};
+const TRIPS = window.TRIP_DATA || [];
+const FLYER = window.FLYER_EMAIL || { service:'', template:'', publicKey:'' };
+// EmailJS, used to email the flyer link to the customer
+(function(){
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+  s.onload = () => { if(FLYER.publicKey) emailjs.init(FLYER.publicKey); };
+  document.head.appendChild(s);
+})();
+
 let allConversations = [];
 let currentFilter = 'all';
 let selectedConvId = null;
@@ -542,6 +573,7 @@ async function loadInquiries() {
     container.innerHTML = '';
     snap.forEach(d => {
       const r = d.data();
+      inqCache[d.id] = r;
       const time = r.createdAt?.toDate ? r.createdAt.toDate().toLocaleString() : 'Just now';
       const isNew = r.status === 'new';
       const card = document.createElement('div');
@@ -551,22 +583,27 @@ async function loadInquiries() {
       card.innerHTML = `
         <div class="mod-card-header">
           <div>
-            <div class="mod-card-meta">${r.name} ${isNew ? '<span style="background:var(--gold);color:#0a0a0a;font-size:8px;padding:2px 6px;margin-left:6px;font-family:Cinzel,serif;letter-spacing:.08em;">NEW</span>' : ''}</div>
-            <div class="mod-card-sub">${r.email} · ${time}</div>
+            <div class="mod-card-meta">${esc(r.name)} ${isNew ? '<span style="background:var(--gold);color:#0a0a0a;font-size:8px;padding:2px 6px;margin-left:6px;font-family:Cinzel,serif;letter-spacing:.08em;">NEW</span>' : ''}${r.status === 'approved' ? '<span style="background:rgba(37,211,102,0.15);color:#25D366;font-size:8px;padding:2px 6px;margin-left:6px;font-family:Cinzel,serif;letter-spacing:.08em;">FLYER SENT</span>' : ''}</div>
+            <div class="mod-card-sub">${esc(r.email)} · ${time}</div>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;">
-          <div style="background:#0a0908;padding:10px 12px;"><div style="font-size:8.5px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Destination</div><div style="font-size:12px;color:var(--text);">${r.destination||'—'}</div></div>
-          <div style="background:#0a0908;padding:10px 12px;"><div style="font-size:8.5px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Travel Type</div><div style="font-size:12px;color:var(--text);">${r.type||'—'}</div></div>
-          <div style="background:#0a0908;padding:10px 12px;"><div style="font-size:8.5px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Budget</div><div style="font-size:12px;color:var(--gold);">${r.budget||'—'}</div></div>
+          <div style="background:#0a0908;padding:10px 12px;"><div style="font-size:8.5px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Destination</div><div style="font-size:12px;color:var(--text);">${esc(r.destination||'—')}</div></div>
+          <div style="background:#0a0908;padding:10px 12px;"><div style="font-size:8.5px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Travel Type</div><div style="font-size:12px;color:var(--text);">${esc(r.type||'—')}</div></div>
+          <div style="background:#0a0908;padding:10px 12px;"><div style="font-size:8.5px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;">Budget</div><div style="font-size:12px;color:var(--gold);">${esc(r.budget||'—')}</div></div>
         </div>
-        ${r.message && r.message !== 'No message provided' ? `<div class="mod-card-text">"${r.message}"</div>` : ''}
+        ${(r.phone || r.country || r.region || r.partner) ? `<div style="font-size:12px;color:var(--text-muted);margin:-2px 0 12px;line-height:1.7;">${[r.phone && '📞 ' + esc(r.phone), (r.country || r.region) && '📍 ' + esc([r.region, r.country].filter(Boolean).join(', ')), r.partner && 'Operator: ' + esc(r.partner), r.consent === true && 'Consent to share ✓'].filter(Boolean).join(' · ')}</div>` : ''}
+        ${Array.isArray(r.wishlist) && r.wishlist.length ? `<div style="font-size:12px;color:var(--text);margin-bottom:12px;"><span style="color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;font-size:8.5px;">Wishlist</span><br>${r.wishlist.map(w => esc(w)).join(' · ')}</div>` : ''}
+        ${r.message && r.message !== 'No message provided' ? `<div class="mod-card-text" style="white-space:pre-line;">"${esc(r.message)}"</div>` : ''}
         <div class="mod-actions">
-          <a class="mod-approve" href="mailto:${r.email}?subject=Re: Your Safart Inquiry" style="text-decoration:none;">✉ Reply by Email</a>
-          <a class="mod-approve" href="https://wa.me/21656977718?text=${encodeURIComponent(`Hello ${r.name}, thank you for your Safart inquiry about ${r.destination}. I'd love to help plan your trip!`)}" target="_blank" style="text-decoration:none;background:rgba(37,211,102,0.12);border-color:rgba(37,211,102,0.3);color:#25D366;">💬 WhatsApp</a>
+          <a class="mod-approve" href="mailto:${esc(r.email)}?subject=Re: Your Safart Tunisie inquiry" style="text-decoration:none;">✉ Reply by Email</a>
+          ${/^\s*(\+|00)\d/.test(r.phone||'') ? `<a class="mod-approve" href="https://wa.me/${String(r.phone).replace(/\D/g,'').replace(/^00/,'')}?text=${encodeURIComponent(`Hello ${r.name}, thank you for your Safart Tunisie inquiry about ${r.destination}. I'd love to help plan your trip!`)}" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(37,211,102,0.12);border-color:rgba(37,211,102,0.3);color:#25D366;">💬 WhatsApp</a>` : ''}
           ${isNew ? `<button class="mod-approve" style="background:rgba(201,168,76,0.1);border-color:var(--border);color:var(--gold);" onclick="markInqRead('${d.id}')">✓ Mark Read</button>` : ''}
+          ${r.trip && TRIPS.length && r.status !== 'approved' ? `<button class="mod-approve" style="background:rgba(201,168,76,0.18);border-color:var(--gold);color:var(--gold-light);" onclick="openApprove('${d.id}')">✈ Approve and send flyer</button>` : ''}
+          ${r.flyerUrl ? `<a class="mod-approve" href="${esc(r.flyerUrl)}" target="_blank" rel="noopener" style="text-decoration:none;background:rgba(201,168,76,0.1);border-color:var(--border);color:var(--gold);">📄 View flyer</a>` : ''}
           <button class="mod-reject" onclick="deleteInq('${d.id}')">✕ Delete</button>
-        </div>`;
+        </div>
+        <div id="appr-${d.id}"></div>`;
       container.appendChild(card);
     });
 
@@ -591,6 +628,117 @@ window.filterInquiries = function(status, btn) {
     if(status === 'new') card.style.display = isNew ? '' : 'none';
     if(status === 'contacted') card.style.display = !isNew ? '' : 'none';
   });
+};
+
+// ── APPROVE A CUSTOM TRIP AND EMAIL THE FLYER ──
+const CUR_RATES = (window.CURRENCIES) || { EUR:['€',1] };
+function apEl(id, k) { return document.getElementById(`ap-${k}-${id}`); }
+function apMsg(id, html, cls) { const m = apEl(id,'msg'); m.className = 'appr-msg ' + (cls||''); m.innerHTML = html; }
+
+window.openApprove = function(id) {
+  const r = inqCache[id], t = r?.trip;
+  const box = document.getElementById(`appr-${id}`);
+  if(!t || !box) return;
+  if(box.innerHTML){ box.innerHTML = ''; return; }
+  const dest = TRIPS.find(x => x.id === t.destination);
+  if(!dest){ box.innerHTML = '<div class="appr"><div class="appr-msg err">This destination is not in trip-data.js any more, so a flyer cannot be built for it.</div></div>'; return; }
+  const interests = Array.isArray(t.interests) && t.interests.length ? t.interests : null;
+  const until = new Date(); until.setDate(until.getDate() + 7);
+  const places = dest.places.map((p,i) => {
+    const on = !interests || interests.includes(p[3]);
+    return `<label><input type="checkbox" id="ap-pl-${id}-${i}" ${on ? 'checked' : ''}><span>${esc(p[0])}<small>${esc((window.CATS||{})[p[3]]||'')}</small></span></label>`;
+  }).join('');
+  const curOpts = Object.keys(CUR_RATES).map(k => `<option>${k}</option>`).join('');
+  box.innerHTML = `
+    <div class="appr">
+      <div class="appr-title">Approve this trip and email the flyer</div>
+      <div class="appr-sub">${esc(dest.name)} · ${esc(t.nights)} nights · ${esc(t.travellers)} travellers · ${esc(t.hotel)} · ${esc(t.month)}. The customer's estimate was about ${esc(t.estimateEUR)} EUR.</div>
+      <div class="appr-grid">
+        <label>Final price<input id="ap-price-${id}" type="number" min="0" step="10" value="${esc(t.estimateEUR||'')}"></label>
+        <label>Currency<select id="ap-cur-${id}" onchange="apCur('${id}')">${curOpts}</select></label>
+        <label>Price valid until<input id="ap-until-${id}" type="date" value="${until.toISOString().slice(0,10)}"></label>
+      </div>
+      <label>What is included<textarea id="ap-inc-${id}" rows="2">Return flights from Tunis, accommodation as above, halal meals, private transfers and guided visits.</textarea></label>
+      <label>Personal note for the customer (optional)<textarea id="ap-note-${id}" rows="2"></textarea></label>
+      <div class="appr-sub">Places on the map. Ticked from what the customer wanted to see.</div>
+      <div class="appr-places">${places}</div>
+      <div class="mod-actions">
+        <button class="mod-approve" id="ap-go-${id}" style="background:rgba(201,168,76,0.18);border-color:var(--gold);color:var(--gold-light);" onclick="submitApprove('${id}')">Approve and send flyer</button>
+        <button class="mod-reject" onclick="document.getElementById('appr-${id}').innerHTML=''">Cancel</button>
+      </div>
+      <div class="appr-msg" id="ap-msg-${id}" role="status"></div>
+    </div>`;
+};
+
+window.apCur = function(id) {
+  const t = inqCache[id]?.trip; if(!t || !t.estimateEUR) return;
+  const rate = (CUR_RATES[apEl(id,'cur').value] || ['',1])[1];
+  apEl(id,'price').value = Math.round(t.estimateEUR * rate / 10) * 10;
+};
+
+window.submitApprove = async function(id) {
+  const r = inqCache[id], t = r?.trip;
+  const dest = TRIPS.find(x => x.id === t?.destination);
+  if(!dest) return;
+  const price = Number(apEl(id,'price').value);
+  const currency = apEl(id,'cur').value;
+  const validUntil = apEl(id,'until').value;
+  const picked = dest.places.map((p,i) => ({p,i})).filter(x => document.getElementById(`ap-pl-${id}-${x.i}`)?.checked);
+  if(!(price > 0)){ apMsg(id,'Enter the final price.','err'); return; }
+  if(!validUntil){ apMsg(id,'Choose until when the price is valid.','err'); return; }
+  if(!picked.length){ apMsg(id,'Tick at least one place for the map.','err'); return; }
+
+  const btn = apEl(id,'go'); btn.disabled = true; btn.textContent = 'Sending…'; apMsg(id,'');
+  const first = String(r.name||'').trim().split(/\s+/)[0] || 'there';
+  const hotelDef = dest.hotels.find(h => h.name === t.hotel);
+  const flyer = {
+    dest: dest.id, destName: dest.name, area: dest.area, name: first,
+    nights: t.nights, travellers: t.travellers, rooms: t.rooms || Math.ceil(t.travellers/2),
+    month: t.month, hotel: { name: t.hotel, stars: t.hotelStars || hotelDef?.stars || 0 },
+    price, currency, validUntil,
+    included: apEl(id,'inc').value.trim(), note: apEl(id,'note').value.trim(),
+    places: picked.map(x => ({ name:x.p[0], lat:x.p[1], lng:x.p[2], cat:x.p[3], note:x.p[4] })),
+    inquiryId: id, createdAt: serverTimestamp()
+  };
+
+  let flyerId, url;
+  try {
+    const { addDoc, collection: col } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+    const ref = await addDoc(col(db,'flyers'), flyer);
+    flyerId = ref.id;
+    const base = location.protocol.startsWith('http') ? new URL('flyer.html', location.href).href.split('?')[0] : 'https://safarttunisie.com/flyer.html';
+    url = `${base}?id=${flyerId}`;
+  } catch(e) {
+    btn.disabled = false; btn.textContent = 'Approve and send flyer';
+    apMsg(id, `The flyer could not be saved: ${esc(e.message)}. If it says permission denied, add the "flyers" rule to your Firestore rules.`, 'err');
+    return;
+  }
+
+  const sym = (CUR_RATES[currency]||[''])[0];
+  const priceText = sym + Math.round(price).toLocaleString('en-US');
+  const untilText = new Date(validUntil + 'T12:00:00').toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  const summary = [dest.name, `${t.nights} nights · ${t.month}`, `${t.travellers} travellers`, `Stay: ${t.hotel}`, `Price: ${priceText}, valid until ${untilText}`].join('\n');
+  let emailed = false, emailErr = '';
+  if(FLYER.template && window.emailjs) {
+    try {
+      await emailjs.send(FLYER.service, FLYER.template, { to_email: r.email, to_name: first, destination: dest.name, summary, flyer_link: url, price: priceText, valid_until: untilText });
+      emailed = true;
+    } catch(e) { emailErr = e?.text || e?.message || 'unknown error'; }
+  }
+
+  try {
+    await updateDoc(doc(db,'inquiries',id), { status:'approved', flyerId, flyerUrl:url, flyerPrice:price, flyerCurrency:currency, emailSent:emailed, approvedAt:serverTimestamp() });
+  } catch(e) { /* the flyer exists; the status can be updated by approving again */ }
+
+  const draftBody = `Dear ${first},\n\nThank you for your request. We have confirmed your journey to ${dest.name}.\n\n${summary}\n\nYour personal flyer, with your map and the places we recommend:\n${url}\n\nYou can print it or save it as a PDF from that page. Reply to this email to confirm and we will take care of the rest.\n\nThe Safart team`;
+  const mailto = `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('Your Safart journey to ' + dest.name)}&body=${encodeURIComponent(draftBody)}`;
+  if(emailed) {
+    apMsg(id, `✓ Flyer created and emailed to ${esc(r.email)}. <a href="${esc(url)}" target="_blank" rel="noopener">View flyer</a>`, 'ok');
+  } else {
+    const why = FLYER.template ? `The automatic email failed (${esc(emailErr)}).` : 'Automatic email is not set up yet (no template ID in trip-data.js).';
+    apMsg(id, `✓ Flyer created. ${why} <a href="${mailto}">Open a ready-made email</a> · <a href="${esc(url)}" target="_blank" rel="noopener">View flyer</a> · <a href="#" onclick="navigator.clipboard.writeText('${esc(url)}');this.textContent='Link copied';return false;">Copy link</a>`, 'ok');
+  }
+  btn.textContent = 'Done';
 };
 
 // ── REVIEWS MODERATION ──

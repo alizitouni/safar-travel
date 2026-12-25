@@ -2,889 +2,764 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Safart · Luxury Halal Journeys</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Safart Tunisie · Sun, sea and Sahara</title>
+<meta name="description" content="Explore Tunisia on an interactive map. See the monuments in every governorate, then ask for a quote for The Tunisian Odyssey, a 13-day circuit operated by Tunisian Blue Sky.">
+<meta name="theme-color" content="#FBF3E4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Safart Tunisie · Sun, sea and Sahara">
+<meta property="og:description" content="Tap the map of Tunisia to see the monuments in each governorate, then request a quote for a 13-day circuit.">
+<link rel="canonical" href="https://safarttunisie.com/">
+<meta property="og:url" content="https://safarttunisie.com/">
+<meta property="og:site_name" content="Safart Tunisie">
+<meta property="og:image" content="https://safarttunisie.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sun, sea and Sahara. Discover Tunisia with Safart Tunisie.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safart Tunisie · Sun, sea and Sahara">
+<meta name="twitter:image" content="https://safarttunisie.com/assets/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Safart Tunisie","url":"https://safarttunisie.com/","description":"Interactive map of Tunisia with the monuments of every governorate, and inquiries for The Tunisian Odyssey operated by Tunisian Blue Sky."}</script>
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="description" content="Safart — bespoke luxury halal travel experiences. Curated journeys for discerning Muslim travellers across Morocco, Turkey, Maldives, Spain, Dubai and beyond.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Safart · Luxury Halal Journeys">
-<meta property="og:description" content="Safart — bespoke luxury halal travel experiences. Curated journeys for discerning Muslim travellers across Morocco, Turkey, Maldives, Spain, Dubai and beyond.">
-<meta property="og:image" content="https://safarttunisie.com/assets/og-image.jpg">
-<meta property="og:url" content="https://safarttunisie.com/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Safart · Luxury Halal Journeys">
-<meta name="twitter:description" content="Safart — bespoke luxury halal travel experiences. Curated journeys for discerning Muslim travellers across Morocco, Turkey, Maldives, Spain, Dubai and beyond.">
-<meta name="twitter:image" content="https://safarttunisie.com/assets/og-image.jpg">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;500;600&family=Lato:wght@300;400;700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:#8a6f32;--gold-pale:rgba(201,168,76,0.08);
-  --dark:#080806;--dark2:#0d0c08;--surface:#111009;--surface2:#171510;
-  --text:#F0EAD6;--text-dim:#9a8f7a;--text-muted:#5a5040;
-  --border:rgba(201,168,76,0.13);--border-strong:rgba(201,168,76,0.25);
+  --sand-50:#FFFAF0;--sand-100:#FBF3E4;--sand-200:#F4E4C6;--sand-300:#E8CFA0;
+  --dune:#D9985A;--terra:#B4531F;--terra-deep:#8E3E15;
+  --sun:#F6B93B;--sun-deep:#EE8A22;
+  --sea:#1B9AAA;--sea-deep:#0E5666;--sea-night:#0B3D4A;--sea-pale:#BFE9E4;--foam:#E7F6F4;
+  --ink:#33220F;--ink-dim:#6A563F;--ink-mute:#7F6A53;--line:rgba(120,85,40,.2);--line-strong:rgba(120,85,40,.34);
+  --error:#B3341F;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{background:var(--sand-100);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;overflow-x:hidden;-webkit-text-size-adjust:100%;}
+button,select,input,textarea{font:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:inherit;}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px;}
+::selection{background:var(--sun);color:var(--ink);}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation:none !important;transition:none !important;}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;}
+@media(max-width:700px){.wrap{padding:0 18px;}}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:200;border-radius:8px;}
+.skip:focus{left:8px;}
+.ar{font-family:'Noto Naskh Arabic',serif;}
 
-html{scroll-behavior:smooth;}
-body{background:var(--dark);color:var(--text);font-family:'Lato',sans-serif;font-weight:300;overflow-x:hidden;}
+/* HEADER */
+header.top{position:sticky;top:0;z-index:100;background:rgba(255,250,240,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+header.top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--sea),var(--sun),var(--terra));opacity:.85;}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;height:62px;}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:19px;color:var(--sea-night);white-space:nowrap;}
+.brand-mark{width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--sun);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;}
+.brand-mark img{width:100%;height:100%;object-fit:contain;padding:3px;}
+nav.links{display:flex;gap:26px;}
+nav.links a{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink-dim);transition:color .2s;}
+nav.links a:hover{color:var(--terra);}
+.bar-r{display:flex;align-items:center;gap:10px;}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sea);padding:7px 15px;font-size:13px;font-weight:500;text-decoration:none;color:var(--sea-deep);border-radius:999px;transition:background .2s;}
+.pill:hover{background:var(--foam);}
+.pill[hidden]{display:none;}
+.pill b{font-weight:700;}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#1f9d57;color:#fff;text-decoration:none;padding:9px 16px;font-size:13px;font-weight:700;border-radius:999px;transition:background .2s;}
+.wa-btn:hover{background:#25b866;}
+.wa-btn svg{width:17px;height:17px;fill:currentColor;}
+@media(max-width:900px){nav.links{display:none;}}
+@media(max-width:480px){.wa-btn span{display:none;}.wa-btn{padding:10px 12px;}.brand{font-size:17px;}}
+@media(max-width:350px){.brand span.t{display:none;}}
 
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar{width:3px;}
-::-webkit-scrollbar-track{background:var(--dark);}
-::-webkit-scrollbar-thumb{background:var(--gold-dim);}
+/* HERO: sunrise over the dunes and the sea */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFF3D1 0%,#FFE2A6 42%,#F9C98C 78%,#F4B27A 100%);}
+.hero-sun{position:absolute;right:max(5%,24px);top:-30px;width:min(440px,56vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#FFF7D0 0 30%,#FFD36B 31% 54%,#F9A03F 55% 70%,rgba(249,160,63,0) 71%);
+  box-shadow:0 0 140px 50px rgba(255,196,84,.5);}
+.hero-sun::before{content:'';position:absolute;inset:-34%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,208,96,.42) 0 5deg,rgba(255,208,96,0) 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 36%,#000 38%,transparent 70%);mask:radial-gradient(circle,transparent 36%,#000 38%,transparent 70%);
+  animation:spin 120s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hero-in{position:relative;z-index:2;padding-top:58px;padding-bottom:210px;}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5.6vw,70px);line-height:1.04;max-width:12.5em;letter-spacing:-.01em;color:var(--ink);}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--terra);}
+.hero p{margin-top:18px;max-width:34em;color:var(--ink-dim);font-size:17px;line-height:1.75;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+.dunes{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:210px;display:block;z-index:1;}
+@media(max-width:700px){.hero-in{padding-top:34px;padding-bottom:150px;}.hero p{font-size:15.5px;}.dunes{height:150px;}.hero-sun{top:-70px;right:-16%;width:78vw;opacity:.72;}}
 
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:18px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .4s;border-bottom:1px solid transparent;}
-nav.scrolled{background:rgba(8,8,6,0.96);backdrop-filter:blur(12px);border-bottom-color:var(--border);padding:14px 48px;}
-.nav-logo{font-family:'Cinzel',serif;font-size:16px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;}
-.nav-logo-icon{width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;}
-.nav-right{display:flex;align-items:center;gap:16px;}
-.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 20px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;cursor:pointer;text-decoration:none;transition:all .2s;text-transform:uppercase;}
-.nav-cta:hover{background:var(--gold);color:var(--dark);}
-/* HAMBURGER */
-.hamburger{background:transparent;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:4px;z-index:201;}
-.hamburger span{display:block;width:24px;height:1.5px;background:var(--gold);transition:all .35s;}
-.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
-.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
-.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
-/* MENU OVERLAY */
-.nav-menu{position:fixed;inset:0;background:rgba(8,8,6,0.98);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;opacity:0;pointer-events:none;transition:opacity .35s;}
-.nav-menu.open{opacity:1;pointer-events:all;}
-.nav-menu a.menu-main{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,5vw,48px);color:var(--text-dim);text-decoration:none;letter-spacing:.06em;padding:12px 0;transition:color .2s;font-weight:300;text-align:center;display:block;}
-.nav-menu a.menu-main:hover{color:var(--gold);}
-.nav-menu-divider{width:40px;height:1px;background:var(--border);margin:14px 0;}
-.nav-menu a.menu-small{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.2em;color:var(--text-muted);text-transform:uppercase;text-decoration:none;padding:7px 0;transition:color .2s;display:block;text-align:center;}
-.nav-menu a.menu-small:hover{color:var(--gold);}
-.nav-menu-cta{margin-top:28px;background:var(--gold);color:var(--dark);padding:14px 40px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;transition:all .2s;display:inline-block;}
-.nav-menu-cta:hover{background:var(--gold-light);}
-/* remove old nav-links */
-.nav-links{display:none;}
-.nav-mobile-btn{display:none;}
+/* BUTTONS */
+.btn{display:inline-block;border:0;padding:14px 26px;font-weight:700;font-size:15px;border-radius:999px;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .2s,background .2s;}
+.btn.sun{background:linear-gradient(135deg,#FFC94F,#F28C28);color:#3B2410;box-shadow:0 6px 18px rgba(238,138,34,.35);}
+.btn.sun:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(238,138,34,.45);}
+.btn.line{background:rgba(255,255,255,.55);color:var(--sea-night);border:2px solid var(--sea-deep);}
+.btn.line:hover{background:#fff;}
+.btn.block{display:block;width:100%;border-radius:14px;}
+.btn[disabled]{opacity:.6;cursor:wait;}
+.btn.ghost{background:transparent;color:var(--sea-deep);border:2px solid var(--sea);}
+.btn.ghost:hover{background:var(--foam);}
 
-/* ── HERO ── */
-.hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0806 0%,#12100a 40%,#0e0d08 100%);}
-.hero-bg::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1539650116574-75c0f4f9a672?w=1800&q=80') center/cover no-repeat;opacity:.18;}
-.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(201,168,76,0.06) 0%,transparent 65%),linear-gradient(to bottom,rgba(8,8,6,0.3) 0%,rgba(8,8,6,0.1) 40%,rgba(8,8,6,0.7) 100%);}
-.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:860px;}
-.hero-eyebrow{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:24px;opacity:0;animation:fadeUp .8s ease .3s forwards;}
-.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,8vw,96px);font-weight:300;line-height:1.05;color:var(--text);margin-bottom:10px;opacity:0;animation:fadeUp .9s ease .5s forwards;}
-.hero-title em{font-style:italic;color:var(--gold);}
-.hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2.5vw,22px);color:var(--text-dim);font-style:italic;margin-bottom:40px;line-height:1.6;opacity:0;animation:fadeUp .9s ease .7s forwards;}
-.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s ease .9s forwards;}
-.btn-primary{background:var(--gold);color:var(--dark);padding:14px 36px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .25s;}
-.btn-primary:hover{background:var(--gold-light);}
-.btn-outline{background:transparent;color:var(--text);padding:14px 36px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(240,234,214,0.3);cursor:pointer;transition:all .25s;}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
-.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.5;animation:fadeIn 1s ease 1.4s both;}
-.hero-scroll span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim);}
-.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite;}
-@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+/* MAP SECTION */
+.mapsec{background:linear-gradient(180deg,var(--foam) 0%,#EFEFDD 55%,var(--sand-100) 100%);padding:34px 0 80px;}
+.map-ui{display:grid;grid-template-columns:clamp(290px,calc(80vh * .4847 + 2px),480px) minmax(0,1fr);gap:44px;align-items:start;}
+@media(max-width:900px){.map-ui{grid-template-columns:1fr;gap:22px;}}
+.map-card{position:relative;}
+.map-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;min-height:40px;align-items:center;}
+.tbtn{background:#fff;border:1.5px solid var(--line-strong);padding:9px 16px;font-size:13.5px;font-weight:500;color:var(--ink-dim);border-radius:999px;transition:all .2s;}
+.tbtn:hover{border-color:var(--sea);color:var(--sea-deep);}
+.tbtn[aria-pressed="true"]{background:var(--sun);border-color:var(--sun-deep);color:#3B2410;}
+.tbtn[hidden]{display:none;}
+.sel-row{margin-bottom:10px;}
+.sel-row label{display:block;font-size:13px;color:var(--ink-dim);margin-bottom:5px;}
+.stage{position:relative;aspect-ratio:572/1179;width:100%;border:2px solid #fff;border-radius:20px;background:var(--sea-pale);overflow:hidden;box-shadow:0 12px 34px rgba(14,86,102,.2);}
+@media(max-width:900px){.stage{max-width:560px;margin:0 auto;}.map-tools,.sel-row,.legend{max-width:560px;margin-left:auto;margin-right:auto;}}
+#svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.sea{fill:#8FD8DC;}
+.land{fill:#EBDDBE;stroke:rgba(150,110,60,.3);stroke-width:1;vector-effect:non-scaling-stroke;}
+.gov{fill:#F7E8C9;stroke:#B98C52;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s,opacity .25s;outline:none;-webkit-tap-highlight-color:transparent;}
+.gov.hv{fill:#A7E3DE;}
+.gov:focus-visible{stroke:var(--sea-deep);stroke-width:3;}
+.gov.sel{fill:#FFD37A;stroke:var(--terra);stroke-width:2;}
+.locked .gov:not(.sel){opacity:.62;}
+.locked .gov:not(.sel).hv{opacity:1;}
+.lbl{font:italic 12px var(--sans);letter-spacing:.16em;text-anchor:middle;pointer-events:none;transition:opacity .3s;}
+.lbl.s{fill:#2B7F8C;}
+.lbl.c{fill:#A07E4F;}
+.locked .lbl{opacity:0;}
+.route{fill:none;stroke:url(#rg);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 8;vector-effect:non-scaling-stroke;animation:flow 14s linear infinite;pointer-events:none;}
+@keyframes flow{to{stroke-dashoffset:-180;}}
+.stop{fill:#fff;stroke:var(--terra);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none;}
+.pin circle{fill:var(--sun-deep);stroke:#fff;stroke-width:2.5;transition:fill .2s;}
+.pin text{fill:#fff;font:700 12px var(--sans);text-anchor:middle;dominant-baseline:central;pointer-events:none;}
+.pin.wish circle{fill:var(--sea-deep);}
+.pin.on circle{stroke:var(--sun);stroke-width:4.5;}
+.lead{stroke:var(--terra);stroke-opacity:.7;stroke-width:1.2;}
+.tip{position:absolute;z-index:5;pointer-events:none;background:#fff;border:1px solid var(--line-strong);border-radius:8px;padding:4px 11px;font-size:13px;font-weight:500;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.12);}
+.tip[hidden]{display:none;}
+.select,.input,.textarea{background:#fff;border:1.5px solid var(--line-strong);padding:11px 13px;font-size:15px;border-radius:12px;width:100%;transition:border-color .2s;}
+.select:focus,.input:focus,.textarea:focus{border-color:var(--sea);outline:none;box-shadow:0 0 0 3px rgba(27,154,170,.2);}
+.select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--terra) 50%),linear-gradient(135deg,var(--terra) 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px;}
+.legend{margin-top:10px;font-size:13px;color:var(--ink-mute);}
+.legend i{display:inline-block;width:26px;height:0;border-top:3px dotted var(--terra);vertical-align:middle;margin-right:8px;}
 
-/* ── DIVIDER ── */
-.ornament{text-align:center;padding:60px 0 40px;color:var(--gold);font-size:18px;letter-spacing:12px;opacity:.4;}
+/* PANEL */
+.panel{background:var(--sand-50);border:1px solid var(--line);border-radius:22px;padding:30px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow-y:auto;box-shadow:0 12px 34px rgba(120,85,40,.12);}
+@media(max-width:900px){.panel{position:static;max-height:none;padding:22px;}}
+.panel h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:var(--sea-night);}
+.panel h2 .ar{font-size:.62em;color:var(--ink-mute);margin-left:12px;font-weight:400;}
+.h3d{font-family:var(--serif);font-weight:400;font-size:24px;margin-top:24px;color:var(--ink);}
+.back{background:none;border:0;color:var(--terra);font-size:14px;font-weight:500;padding:0;margin-bottom:12px;text-decoration:underline;text-underline-offset:3px;}
+.p-lede{color:var(--ink-dim);font-size:15px;margin:10px 0 14px;max-width:34em;}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;background:var(--sand-200);color:var(--ink-dim);margin:0 6px 6px 0;line-height:1.6;}
+.tag.u{background:var(--sea-deep);color:#fff;}
+.tag.o{background:var(--sun);color:#3B2410;}
+.hint{font-size:13px;color:var(--ink-mute);margin-top:4px;}
+.sites{list-style:none;margin-top:14px;}
+.site{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line);}
+.site.on{background:linear-gradient(90deg,rgba(27,154,170,.09),transparent);}
+.site-n{width:28px;height:28px;border-radius:50%;background:var(--sun-deep);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:3px;}
+.site h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;margin-bottom:4px;}
+.site p{font-size:14.5px;color:var(--ink-dim);line-height:1.65;}
+.acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px;}
+.wish{background:#fff;border:1.5px solid var(--sea);padding:7px 14px;font-size:13px;font-weight:500;color:var(--sea-deep);border-radius:999px;transition:all .2s;}
+.wish:hover{background:var(--foam);}
+.wish[aria-pressed="true"]{background:var(--sea-deep);border-color:var(--sea-deep);color:#fff;}
+.maplink{font-size:13px;color:var(--terra);text-underline-offset:3px;}
+.unesco-list{list-style:none;margin-top:10px;}
+.unesco-list li{border-top:1px solid var(--line);}
+.unesco-list button{display:flex;justify-content:space-between;gap:12px;width:100%;background:none;border:0;text-align:left;padding:13px 0;font-size:15.5px;}
+.unesco-list button:hover{color:var(--sea);}
+.unesco-list small{color:var(--ink-mute);font-size:13px;white-space:nowrap;}
+.stat{display:flex;gap:30px;margin:18px 0 4px;flex-wrap:wrap;}
+.stat div{font-size:13px;color:var(--ink-dim);}
+.stat b{display:block;font-family:var(--serif);font-weight:300;font-size:40px;color:var(--terra);line-height:1.1;}
 
-/* ── SECTION BASE ── */
-section{padding:100px 48px;}
-.section-eyebrow{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
-.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,52px);font-weight:300;line-height:1.15;color:var(--text);margin-bottom:20px;}
-.section-title em{font-style:italic;color:var(--gold);}
-.section-body{font-size:15px;color:var(--text-dim);line-height:1.85;max-width:560px;}
-.section-inner{max-width:1200px;margin:0 auto;}
+/* SECTIONS */
+section.blk{position:relative;padding:92px 0;}
+@media(max-width:700px){section.blk{padding:64px 0;}}
+.sec-h{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,54px);line-height:1.08;color:var(--sea-night);}
+.sec-p{color:var(--ink-dim);max-width:38em;margin-top:14px;font-size:16.5px;line-height:1.8;}
+.badge{display:inline-block;background:var(--sun);color:#3B2410;font-size:13px;font-weight:700;padding:5px 14px;margin-bottom:16px;border-radius:999px;}
+.facts{display:flex;gap:38px;margin-top:28px;flex-wrap:wrap;}
+.facts div{font-size:14px;color:var(--ink-dim);}
+.facts b{display:block;font-family:var(--serif);font-weight:300;font-size:46px;color:var(--terra);line-height:1.05;}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;}
+.pillars div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;}
+.pillars div:nth-child(1){border-top:4px solid var(--terra);}
+.pillars div:nth-child(2){border-top:4px solid var(--sun-deep);}
+.pillars div:nth-child(3){border-top:4px solid var(--sea);}
+.pillars h3{font-family:var(--serif);font-weight:400;font-size:25px;margin-bottom:4px;}
+.pillars p{font-size:14.5px;color:var(--ink-dim);}
+@media(max-width:800px){.pillars{grid-template-columns:1fr;}}
+.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px;}
+@media(max-width:1000px){.regions{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.regions{grid-template-columns:1fr;}}
+.region{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(120,85,40,.08);}
+.region::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--sea),var(--sun),var(--terra));}
+.region .d{font-size:12.5px;font-weight:700;color:var(--terra);}
+.region h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin:6px 0 2px;}
+.region .s{font-size:13.5px;color:var(--sea-deep);font-weight:500;margin-bottom:10px;}
+.region p{font-size:14.5px;color:var(--ink-dim);line-height:1.7;}
+.linkbtn{background:none;border:0;color:var(--terra);font-weight:500;text-decoration:underline;text-underline-offset:4px;font-size:15px;padding:0;margin-top:20px;}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;}
+@media(max-width:800px){.prices{grid-template-columns:1fr;}}
+.price{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;}
+.price.f{background:linear-gradient(180deg,#FFF1CB,#fff);border:2px solid var(--sun-deep);box-shadow:0 12px 30px rgba(238,138,34,.22);}
+.price .l{font-size:14px;color:var(--ink-dim);}
+.price .l small{display:block;color:var(--terra);font-size:13px;font-weight:700;}
+.price .v{font-family:var(--serif);font-weight:300;font-size:52px;line-height:1.15;color:var(--ink);margin-top:8px;}
+.price .v small{font-size:15px;color:var(--ink-dim);font-family:var(--sans);}
+.price-note{margin-top:12px;font-size:13.5px;color:var(--ink-mute);}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:48px;}
+@media(max-width:800px){.two{grid-template-columns:1fr;gap:30px;}}
+.two h3,.stays h3,.h3s{font-family:var(--serif);font-weight:400;font-size:28px;margin-bottom:10px;color:var(--sea-night);}
+.chk{list-style:none;}
+.chk li{position:relative;padding:10px 0 10px 32px;font-size:15px;color:var(--ink-dim);border-top:1px solid var(--line);}
+.chk li::before{content:'';position:absolute;left:4px;top:15px;width:13px;height:7px;border-left:3px solid var(--sea);border-bottom:3px solid var(--sea);transform:rotate(-45deg);}
+.chk.no li::before{border:0;width:11px;height:0;border-top:3px solid var(--dune);transform:none;top:21px;}
+.stays{margin-top:48px;}
+.stay-g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:800px){.stay-g{grid-template-columns:1fr;}}
+.stay{background:#fff;border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:14px;padding:14px 18px;}
+.stay:nth-child(2){border-left-color:var(--sun-deep);}
+.stay:nth-child(3){border-left-color:var(--terra);}
+.stay b{display:block;font-weight:700;color:var(--ink);font-size:15px;}
+.stay span{font-size:14px;color:var(--ink-dim);}
 
-/* ── STRIP ── */
-.strip{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 48px;overflow:hidden;}
-.strip-inner{max-width:1200px;margin:0 auto;display:flex;gap:48px;align-items:center;flex-wrap:wrap;justify-content:space-between;}
-.strip-item{display:flex;align-items:center;gap:12px;}
-.strip-icon{font-size:20px;}
-.strip-text{font-size:11px;letter-spacing:.08em;color:var(--text-dim);text-transform:uppercase;}
-.strip-text strong{display:block;color:var(--text);font-weight:400;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;margin-bottom:2px;}
+/* HOW IT WORKS: the sea band */
+.how{background:var(--sea-deep);color:#fff;padding:120px 0;}
+.how .sec-h{color:#fff;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;}
+@media(max-width:800px){.steps{grid-template-columns:1fr;}}
+.step .n{display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--sun);color:#3B2410;font-weight:700;align-items:center;justify-content:center;}
+.step h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:12px 0 4px;}
+.step p{font-size:15.5px;color:#d6edf0;}
+.wave{position:absolute;left:0;width:100%;height:56px;display:block;}
+.wave.top{top:-1px;}
+.wave.bottom{bottom:-1px;transform:rotate(180deg);}
 
-/* ── ABOUT ── */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto;}
-.about-img-wrap{position:relative;}
-.about-img{width:100%;height:520px;object-fit:cover;border:1px solid var(--border);}
-.about-img-accent{position:absolute;bottom:-24px;right:-24px;width:180px;height:180px;border:1px solid var(--border-strong);background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
-.about-img-accent .num{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);line-height:1;}
-.about-img-accent .label{font-size:9px;letter-spacing:.18em;color:var(--text-dim);text-transform:uppercase;}
-.about-text{display:flex;flex-direction:column;gap:24px;}
-.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;}
-.pillar{border:1px solid var(--border);padding:18px 16px;transition:border-color .2s;}
-.pillar:hover{border-color:var(--gold-dim);}
-.pillar-icon{font-size:22px;margin-bottom:10px;}
-.pillar-title{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:6px;}
-.pillar-body{font-size:12px;color:var(--text-dim);line-height:1.7;}
+/* FORM */
+.inq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start;}
+@media(max-width:900px){.inq{grid-template-columns:1fr;gap:34px;}}
+.wl{margin-top:26px;}
+.wl h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--sea-night);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--sea-deep);color:#fff;padding:6px 8px 6px 14px;font-size:13.5px;border-radius:999px;}
+.chip small{opacity:.8;}
+.chip button{background:rgba(255,255,255,.2);border:0;color:#fff;font-size:16px;line-height:1;width:24px;height:24px;border-radius:50%;}
+.chips .none{font-size:14px;color:var(--ink-mute);}
+form#inqForm{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:0 16px 40px rgba(120,85,40,.14);}
+@media(max-width:600px){form#inqForm{padding:22px;}}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:600px){.fr{grid-template-columns:1fr;}}
+.f{margin-bottom:15px;}
+.f label,.f .lb{display:block;font-size:13.5px;font-weight:500;color:var(--ink-dim);margin-bottom:6px;}
+.textarea{min-height:96px;resize:vertical;}
+.radios{display:flex;flex-direction:column;gap:8px;}
+.radios label{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);margin:0;cursor:pointer;font-weight:400;}
+.radios input{margin-top:5px;accent-color:var(--sea);width:17px;height:17px;}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-dim);margin:8px 0 20px;}
+.consent a{color:var(--sea-deep);text-underline-offset:2px;}
+.consent input{margin-top:4px;accent-color:var(--sea);width:17px;height:17px;flex:none;}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;}
+.msg{font-size:14px;margin-top:12px;line-height:1.7;}
+.msg.err{color:var(--error);}
+.thanks h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.15;margin-bottom:8px;color:var(--sea-night);}
+.thanks p{color:var(--ink-dim);font-size:16px;margin-bottom:18px;}
 
-/* ── PACKAGES ── */
-.packages-section{background:var(--surface);}
-.packages-header{max-width:1200px;margin:0 auto 52px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;}
-.pkg-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
-.pkg-cell{background:var(--dark2);padding:0;position:relative;overflow:hidden;cursor:pointer;group:true;}
-.pkg-img{width:100%;height:240px;object-fit:cover;display:block;transition:transform .5s ease;}
-.pkg-cell:hover .pkg-img{transform:scale(1.04);}
-.pkg-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,6,0.92) 0%,rgba(8,8,6,0.3) 50%,transparent 100%);pointer-events:none;}
-.pkg-info{position:absolute;bottom:0;left:0;right:0;padding:22px 20px;}
-.pkg-badge-tag{font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-family:'Cinzel',serif;margin-bottom:6px;}
-.pkg-name-tag{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--text);line-height:1.2;margin-bottom:4px;}
-.pkg-dest-tag{font-size:10.5px;color:var(--text-dim);letter-spacing:.05em;margin-bottom:10px;}
-.pkg-price-tag{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:.08em;}
-.pkg-hover-info{position:absolute;inset:0;background:rgba(8,8,6,0.88);padding:28px 22px;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .3s;pointer-events:none;}
-.pkg-cell:hover .pkg-hover-info{opacity:1;}
-.pkg-hover-title{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);margin-bottom:14px;}
-.pkg-highlights{list-style:none;display:flex;flex-direction:column;gap:7px;}
-.pkg-highlights li{font-size:12px;color:var(--text-dim);display:flex;gap:8px;align-items:flex-start;}
-.pkg-highlights li::before{content:'✦';color:var(--gold);font-size:8px;flex-shrink:0;margin-top:3px;}
-.pkg-cta{margin-top:18px;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:8px 18px;font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.12em;cursor:pointer;pointer-events:all;transition:all .2s;display:inline-block;text-transform:uppercase;}
-.pkg-cta:hover{background:var(--gold);color:var(--dark);}
-
-/* ── TESTIMONIALS ── */
-.testimonials-section{text-align:center;}
-.testimonials-header{margin-bottom:60px;}
-.testimonials-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.testi-card{background:var(--surface);border:1px solid var(--border);padding:32px 28px;text-align:left;position:relative;}
-.testi-card::before{content:'"';position:absolute;top:16px;right:20px;font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--gold);opacity:.15;line-height:1;}
-.testi-text{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--text-dim);line-height:1.75;margin-bottom:20px;}
-.testi-author{font-family:'Cinzel',serif;font-size:9.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;}
-.testi-origin{font-size:11px;color:var(--text-muted);margin-top:3px;letter-spacing:.06em;}
-.testi-stars{color:var(--gold);font-size:11px;letter-spacing:3px;margin-bottom:14px;}
-
-/* ── DESTINATIONS STRIP ── */
-.dest-strip{padding:0;overflow:hidden;position:relative;}
-.dest-strip-inner{display:flex;}
-.dest-strip-img{flex:1;height:380px;object-fit:cover;filter:brightness(.6) saturate(.8);transition:all .4s;cursor:pointer;min-width:0;}
-.dest-strip-img:hover{flex:2.5;filter:brightness(.85) saturate(1);}
-
-/* ── HALAL PROMISE ── */
-.promise-section{background:var(--surface);text-align:center;}
-.promise-grid{max-width:900px;margin:50px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
-.promise-item{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px;border:1px solid var(--border);}
-.promise-icon{font-size:28px;}
-.promise-title{font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;}
-.promise-body{font-size:12px;color:var(--text-dim);line-height:1.6;text-align:center;}
-
-/* ── CONTACT ── */
-.contact-section{background:var(--dark);}
-.contact-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
-.contact-form{display:flex;flex-direction:column;gap:14px;}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.form-field{display:flex;flex-direction:column;gap:7px;}
-.form-field label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim);}
-.form-field input,.form-field select,.form-field textarea{background:#0a0908;border:1px solid var(--border);color:var(--text);padding:11px 14px;font-size:13px;font-family:'Lato',sans-serif;font-weight:300;outline:none;transition:border-color .2s;width:100%;}
-.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--gold-dim);}
-.form-field textarea{resize:vertical;min-height:100px;}
-.form-field select option{background:#0a0908;}
-.form-submit{background:var(--gold);border:none;color:var(--dark);padding:13px 32px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.14em;cursor:pointer;transition:all .2s;align-self:flex-start;text-transform:uppercase;}
-.form-submit:hover{background:var(--gold-light);}
-.form-success{display:none;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.2);color:#25D366;padding:14px;font-size:12px;letter-spacing:.06em;}
-.contact-info{display:flex;flex-direction:column;gap:32px;}
-.contact-info-block{display:flex;flex-direction:column;gap:6px;}
-.ci-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:4px;}
-.ci-value{font-size:14px;color:var(--text-dim);line-height:1.6;}
-.wa-cta{display:inline-flex;align-items:center;gap:10px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.25);color:#25D366;padding:12px 20px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;text-decoration:none;transition:all .2s;text-transform:uppercase;margin-top:8px;}
-.wa-cta:hover{background:rgba(37,211,102,0.16);}
-
-/* ── FOOTER ── */
-footer{background:var(--dark2);border-top:1px solid var(--border);padding:60px 48px 32px;}
-.footer-inner{max-width:1200px;margin:0 auto;}
-.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
-.footer-brand{display:flex;flex-direction:column;gap:14px;}
-.footer-logo{font-family:'Cinzel',serif;font-size:15px;letter-spacing:.22em;color:var(--gold);display:flex;align-items:center;gap:10px;}
-.footer-tagline{font-size:13px;color:var(--text-muted);line-height:1.7;max-width:280px;}
-.footer-col-title{font-family:'Cinzel',serif;font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;}
-.footer-links{display:flex;flex-direction:column;gap:10px;}
-.footer-links a{font-size:12.5px;color:var(--text-muted);text-decoration:none;transition:color .2s;letter-spacing:.04em;}
-.footer-links a:hover{color:var(--text-dim);}
-.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-.footer-copy{font-size:11px;color:var(--text-muted);letter-spacing:.06em;}
-.footer-legal{display:flex;gap:20px;}
-.footer-legal a{font-size:11px;color:var(--text-muted);text-decoration:none;letter-spacing:.06em;}
-
-/* ── WHATSAPP FAB ── */
-.wa-fab{position:fixed;bottom:28px;left:28px;z-index:200;width:58px;height:58px;background:#25D366;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,0.45);transition:all .3s;text-decoration:none;}
-.wa-fab:hover{background:#1ebe5d;transform:scale(1.08);}
-.wa-fab svg{width:28px;height:28px;fill:#fff;}
-.wa-fab-label{position:absolute;left:68px;background:rgba(8,8,6,0.92);border:1px solid rgba(37,211,102,0.3);color:#25D366;padding:6px 12px;font-size:11px;font-family:'Cinzel',serif;letter-spacing:.08em;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:all .25s;pointer-events:none;border-radius:1px;}
-.wa-fab:hover .wa-fab-label{opacity:1;transform:translateX(0);}
-@keyframes wa-pulse{0%,100%{box-shadow:0 8px 28px rgba(0,0,0,0.45),0 0 0 0 rgba(37,211,102,0.4)}70%{box-shadow:0 8px 28px rgba(0,0,0,0.45),0 0 0 12px rgba(37,211,102,0)}}
-.wa-fab{animation:wa-pulse 2.5s ease-in-out infinite;}
-.chat-fab{position:fixed;bottom:28px;right:28px;z-index:200;width:58px;height:58px;background:var(--gold);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 8px 28px rgba(0,0,0,0.5);transition:all .3s;}
-.chat-fab:hover{background:var(--gold-light);transform:scale(1.06);}
-.chat-fab-label{position:absolute;right:68px;background:rgba(8,8,6,0.92);border:1px solid var(--border);color:var(--text);padding:6px 12px;font-size:11px;font-family:'Cinzel',serif;letter-spacing:.08em;white-space:nowrap;opacity:0;transform:translateX(6px);transition:all .25s;pointer-events:none;}
-.chat-fab:hover .chat-fab-label{opacity:1;transform:translateX(0);}
-.chat-window{position:fixed;bottom:100px;right:28px;z-index:199;width:380px;height:580px;border:1px solid var(--border-strong);box-shadow:0 20px 60px rgba(0,0,0,0.7);border-radius:0;overflow:hidden;display:none;flex-direction:column;}
-.chat-window.open{display:flex;}
-.chat-iframe{flex:1;border:none;width:100%;height:100%;}
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
-.reveal.visible{opacity:1;transform:translateY(0);}
-
-/* ── FAQ ── */
-.faq-item{border-bottom:1px solid var(--border);}
-.faq-q{padding:18px 0;font-size:14px;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .2s;}
-.faq-q:hover{color:var(--gold);}
-.faq-arrow{color:var(--gold);flex-shrink:0;transition:transform .3s;font-size:16px;}
-.faq-q.open .faq-arrow{transform:rotate(180deg);}
-.faq-a{font-size:13px;color:var(--text-dim);line-height:1.85;padding:0 0 18px;display:none;}
-.faq-a.open{display:block;}
-.faq-community{background:var(--surface2);border:1px solid var(--border);padding:16px 18px;margin-top:12px;}
-.faq-community-q{font-size:13px;color:var(--text);margin-bottom:8px;}
-.faq-community-meta{font-size:9.5px;color:var(--text-muted);letter-spacing:.06em;margin-bottom:10px;}
-.faq-community-a{font-size:13px;color:var(--text-dim);line-height:1.75;background:rgba(201,168,76,0.04);border-left:2px solid var(--gold);padding:10px 14px;}
-.faq-pending{font-size:11px;color:var(--text-muted);font-style:italic;margin-top:6px;}
-
-/* ── COOKIE BANNER ── */
-#cookieBanner{position:fixed;bottom:0;left:0;right:0;z-index:999;background:rgba(13,12,8,0.98);border-top:1px solid var(--border);padding:16px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;backdrop-filter:blur(8px);transform:translateY(100%);transition:transform .4s ease;}
-#cookieBanner.show{transform:translateY(0);}
-.cookie-text{flex:1;font-size:12px;color:var(--text-dim);line-height:1.6;min-width:200px;}
-.cookie-text a{color:var(--gold);text-decoration:none;}
-.cookie-btns{display:flex;gap:8px;flex-shrink:0;}
-.cookie-accept{background:var(--gold);border:none;color:var(--dark);padding:8px 18px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;cursor:pointer;text-transform:uppercase;transition:all .2s;}
-.cookie-accept:hover{background:var(--gold-light);}
-.cookie-decline{background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:8px 14px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.1em;cursor:pointer;text-transform:uppercase;transition:all .2s;}
-.cookie-decline:hover{border-color:var(--text-dim);}
-@media(max-width:600px){#cookieBanner{padding:14px 16px;}.cookie-btns{width:100%;}}
-
-/* ── MOBILE ── */
-@media(max-width:900px){
-  nav{padding:14px 20px;}
-  nav.scrolled{padding:12px 20px;}
-  section{padding:70px 20px;}
-  .about-grid{grid-template-columns:1fr;gap:40px;}
-  .about-img{height:320px;}
-  .about-img-accent{display:none;}
-  .pkg-grid{grid-template-columns:1fr 1fr;}
-  .testimonials-grid{grid-template-columns:1fr;}
-  .promise-grid{grid-template-columns:1fr 1fr;}
-  .contact-grid{grid-template-columns:1fr;gap:40px;}
-  .footer-top{grid-template-columns:1fr 1fr;gap:32px;}
-  .chat-window{width:calc(100vw - 32px);right:16px;bottom:90px;height:520px;}
-  .strip-inner{gap:24px;}
-  .packages-header{flex-direction:column;align-items:flex-start;}
-  .form-row{grid-template-columns:1fr;}
-}
-@media(max-width:600px){
-  .pkg-grid{grid-template-columns:1fr;}
-  .promise-grid{grid-template-columns:1fr 1fr;}
-  .hero-btns{flex-direction:column;align-items:center;}
-  .footer-top{grid-template-columns:1fr;}
-}
+/* FOOTER + WHATSAPP */
+footer{background:var(--sea-night);color:#cfe6ea;padding:48px 0 52px;}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+.foot p{font-size:13.5px;color:#a8c9cf;max-width:44em;line-height:1.8;}
+.foot .brand{margin-bottom:12px;color:#fff;}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;}
+.foot nav a{color:#cfe6ea;text-decoration:none;}
+.foot nav a:hover{color:var(--sun);}
+.credit{margin-top:24px;font-size:12px;color:#7fa6ad;}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border-radius:50%;background:#1f9d57;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s,background .2s;}
+.fab:hover{background:#25b866;transform:scale(1.07);}
+.fab svg{width:31px;height:31px;fill:#fff;}
+noscript{display:block;padding:20px;text-align:center;color:var(--terra);}
 </style>
 </head>
 <body>
+<a class="skip" href="#map">Skip to the map</a>
 
-<!-- NAV MENU OVERLAY -->
-<div class="nav-menu" id="navMenu">
-  <a href="#about" class="menu-main" onclick="closeMenu()">About</a>
-  <a href="packages.html" class="menu-main" onclick="closeMenu()">Packages</a>
-  <a href="blog.html" class="menu-main" onclick="closeMenu()">Journal</a>
-  <div class="nav-menu-divider"></div>
-  <a href="#halal" class="menu-small" onclick="closeMenu()">Our Commitment</a>
-  <a href="#faq" class="menu-small" onclick="closeMenu()">FAQ</a>
-  <a href="#reviews" class="menu-small" onclick="closeMenu()">Reviews</a>
-  <a href="#contact" class="menu-small" onclick="closeMenu()">Contact</a>
-  <a href="#contact" class="nav-menu-cta" onclick="closeMenu()">Book Consultation ›</a>
-</div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="index.html" class="nav-logo">
-    <div class="nav-logo-icon"><img src="assets/safart-logo.png" alt="Safart" style="width:100%;height:100%;object-fit:contain;padding:3px;"></div>
-    Safart
-  </a>
-  <div class="nav-right">
-    <a href="#contact" class="nav-cta">Book Consultation</a>
-    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">✦ &nbsp; Luxury Halal Travel &nbsp; ✦</div>
-    <h1 class="hero-title">Journey Beyond<br>the <em>Ordinary</em></h1>
-    <p class="hero-sub">Bespoke halal experiences crafted for the discerning Muslim traveller.<br>Where faith, luxury, and wonder meet.</p>
-    <div class="hero-btns">
-      <a href="packages.html" class="btn-primary">Explore Packages</a>
-      <a href="#contact" class="btn-outline">Free Consultation</a>
+<header class="top">
+  <div class="wrap bar">
+    <a href="#top" class="brand" id="brand"><span class="brand-mark"><img src="assets/safart-logo.png" alt=""></span><span class="t" id="brandName">Safart</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#map">Map</a><a href="#odyssey">The Odyssey</a><a href="#how">How it works</a><a href="#inquiry">Inquiry</a>
+    </nav>
+    <div class="bar-r">
+      <a class="pill" id="wishPill" href="#inquiry" hidden>Wishlist <b id="wishN">0</b></a>
+      <a class="wa-btn" id="waTop" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.18 1.6 6L4 28l7.14-1.87a12 12 0 0 0 4.9 1.04h.01C22.7 27.17 28 21.78 28 15.04 28 8.4 22.68 3 16.04 3zm0 21.93h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.8 1 1.02-3.7-.23-.38a9.9 9.9 0 0 1-1.52-5.22c0-5.47 4.46-9.92 9.95-9.92 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7.02c0 5.47-4.46 9.9-9.92 9.9zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg><span>WhatsApp</span></a>
     </div>
   </div>
-  <div class="hero-scroll">
-    <span>Discover</span>
-    <div class="scroll-line"></div>
+</header>
+
+<main id="top">
+<noscript>This site needs JavaScript for the map. You can still reach us on WhatsApp.</noscript>
+
+<section class="hero">
+  <div class="hero-sun" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <h1>Sun, sea and Sahara, <em>one governorate at a time</em></h1>
+    <p>Hover or tap the map to see the monuments to visit in each region. Add places to your wishlist, then ask for a quote. Tours are operated by <span class="opn">Tunisian Blue Sky</span>.</p>
+    <div class="hero-cta"><a class="btn sun" href="#map">Explore the map</a><a class="btn line" href="#odyssey">The Tunisian Odyssey</a></div>
+  </div>
+  <svg class="dunes" viewBox="0 0 1440 210" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0,112 C180,64 330,88 520,106 C720,126 860,52 1060,70 C1220,84 1330,114 1440,94 L1440,210 L0,210Z" fill="#EDC28A"/>
+    <path d="M0,146 C140,114 300,114 470,138 C640,162 760,106 940,114 C1110,122 1260,160 1440,132 L1440,210 L0,210Z" fill="#DC9A55"/>
+    <path d="M0,172 C200,146 330,162 520,176 C700,190 860,150 1040,158 C1220,166 1330,188 1440,170 L1440,210 L0,210Z" fill="#C4682E"/>
+    <path d="M0,192 C120,178 240,202 360,192 C480,182 600,204 720,192 C840,180 960,204 1080,192 C1200,180 1320,202 1440,190 L1440,210 L0,210Z" fill="#2FB3BF"/>
+    <path d="M0,202 C120,194 240,210 360,202 C480,194 600,210 720,202 C840,194 960,210 1080,202 C1200,194 1320,210 1440,200 L1440,210 L0,210Z" fill="#E7F6F4"/>
+  </svg>
+</section>
+
+<section class="mapsec" id="map" aria-label="Interactive map of Tunisia">
+  <div class="wrap map-ui">
+    <div class="map-card">
+      <div class="map-tools">
+        <button class="tbtn" id="routeBtn" type="button" aria-pressed="false">Show the Odyssey route</button>
+        <button class="tbtn" id="resetBtn" type="button" hidden>← All Tunisia</button>
+      </div>
+      <div class="sel-row"><label for="govSel">Pick a governorate from the list</label>
+        <select class="select" id="govSel"><option value="">All Tunisia</option></select>
+      </div>
+      <div class="stage" id="stage">
+        <svg id="svg" role="group" aria-label="Map of Tunisia, 24 governorates. Use Tab and Enter to explore, or the list above."></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <p class="legend" id="legend" hidden><i></i>Indicative route of The Tunisian Odyssey</p>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
 </section>
 
-<!-- STRIP -->
-<div class="strip">
-  <div class="strip-inner">
-    <div class="strip-item"><span class="strip-icon">🕌</span><div class="strip-text"><strong>100% Halal Certified</strong>All dining & accommodations</div></div>
-    <div class="strip-item"><span class="strip-icon">✈️</span><div class="strip-text"><strong>6 Destinations</strong>Morocco to Maldives</div></div>
-    <div class="strip-item"><span class="strip-icon">👤</span><div class="strip-text"><strong>Private Guides</strong>Expert local companions</div></div>
-    <div class="strip-item"><span class="strip-icon">⭐</span><div class="strip-text"><strong>5-Star Only</strong>Luxury accommodation throughout</div></div>
-    <div class="strip-item"><span class="strip-icon">📞</span><div class="strip-text"><strong>24/7 Concierge</strong>Always available for you</div></div>
-  </div>
-</div>
+<section class="blk" id="odyssey"><div class="wrap" id="odysseyBox"></div></section>
 
-<!-- PACKAGES TEASER -->
-<section id="packages" style="background:var(--surface);padding:80px 48px;text-align:center;border-top:1px solid var(--border);">
-  <div style="max-width:600px;margin:0 auto;">
-    <div class="section-eyebrow">Curated Journeys</div>
-    <h2 class="section-title">Our Signature <em>Packages</em></h2>
-    <p style="font-size:14px;color:var(--text-dim);line-height:1.85;margin-bottom:32px;">Six extraordinary halal travel experiences — from Moroccan riads to Maldivian overwater villas. Every detail handled, every prayer time respected.</p>
-    <a href="packages.html" style="background:var(--gold);color:var(--dark);padding:14px 36px;font-family:"Cinzel",serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all .2s;" onmouseover="this.style.background="var(--gold-light)"" onmouseout="this.style.background="var(--gold)"">Explore All Packages ›</a>
+<section class="blk how" id="how">
+  <svg class="wave top" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,0 L1440,0 L1440,30 C1320,56 1200,54 1080,36 C960,18 840,6 720,24 C600,42 480,56 360,42 C240,28 120,12 0,34 Z" fill="#FBF3E4"/></svg>
+  <div class="wrap">
+    <h2 class="sec-h">How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Explore</h3><p>Use the map to see what each region offers, and add the places you like to your wishlist.</p></div>
+      <div class="step"><span class="n">2</span><h3>Send an inquiry</h3><p>Tell us who is travelling and when. It takes two minutes and costs nothing.</p></div>
+      <div class="step"><span class="n">3</span><h3>Get your quote</h3><p>We pass your inquiry to <span class="opn">Tunisian Blue Sky</span>, who prepares the quote and handles the booking.</p></div>
+    </div>
   </div>
+  <svg class="wave bottom" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0,0 L1440,0 L1440,30 C1320,56 1200,54 1080,36 C960,18 840,6 720,24 C600,42 480,56 360,42 C240,28 120,12 0,34 Z" fill="#FBF3E4"/></svg>
 </section>
 
-<!-- HALAL PROMISE -->
-<section id="halal" class="promise-section">
-  <div class="section-inner">
-    <div class="reveal" style="text-align:center;">
-      <div class="section-eyebrow">Our Commitment</div>
-      <h2 class="section-title">The <em>Safart</em> Halal Promise</h2>
-      <p style="color:var(--text-dim);font-size:14px;max-width:560px;margin:0 auto;line-height:1.8;">Every element of your journey is carefully reviewed and certified. You travel — we take care of the rest.</p>
+<section class="blk" id="inquiry" style="padding-top:70px;"><div class="wrap inq">
+  <div>
+    <h2 class="sec-h">Ask for a quote</h2>
+    <p class="sec-p">Tell us about your group or your trip. We will come back to you by email with a quote from <span class="opn">Tunisian Blue Sky</span>. You can also write to us on WhatsApp at any time.</p>
+    <div class="wl">
+      <h3>Your wishlist</h3>
+      <div class="chips" id="wishChips" aria-live="polite"></div>
+      <p class="hint">Add places from the map and they appear here and in your inquiry.</p>
     </div>
-    <div class="promise-grid reveal">
-      <div class="promise-item">
-        <div class="promise-icon">🍽️</div>
-        <div class="promise-title">Halal Dining</div>
-        <div class="promise-body">All restaurants are halal-certified. No compromises, no workarounds.</div>
-      </div>
-      <div class="promise-item">
-        <div class="promise-icon">🧭</div>
-        <div class="promise-title">Prayer Facilities</div>
-        <div class="promise-body">Qibla direction, prayer mats, and nearby mosques at every stay.</div>
-      </div>
-      <div class="promise-item">
-        <div class="promise-icon">🏨</div>
-        <div class="promise-title">Vetted Hotels</div>
-        <div class="promise-body">Every property reviewed for modesty, privacy, and Muslim-friendly services.</div>
-      </div>
-      <div class="promise-item">
-        <div class="promise-icon">📅</div>
-        <div class="promise-title">Prayer Schedule</div>
-        <div class="promise-body">Itineraries built around prayer times — never against them.</div>
-      </div>
-    </div>
+    <a class="btn ghost" id="waSide" href="#" target="_blank" rel="noopener" style="margin-top:26px;">Chat on WhatsApp</a>
   </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="about-grid">
-    <div class="about-img-wrap reveal">
-      <img class="about-img" src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=800&q=80" alt="Islamic architecture" loading="lazy">
-      <div class="about-img-accent">
-        <div class="num">6</div>
-        <div class="label">Destinations</div>
-      </div>
+  <div id="formBox">
+  <form id="inqForm" novalidate>
+    <div class="fr">
+      <div class="f"><label for="fName">Full name</label><input class="input" id="fName" autocomplete="name" required></div>
+      <div class="f"><label for="fEmail">Email</label><input class="input" id="fEmail" type="email" autocomplete="email" required></div>
     </div>
-    <div class="about-text reveal">
-      <div class="section-eyebrow">About Safart</div>
-      <h2 class="section-title">Travel Without<br><em>Compromise</em></h2>
-      <p class="section-body">We believe that luxury and faith should never be in conflict. Safart was founded on one conviction: Muslim travellers deserve extraordinary experiences that honour their values at every step of the journey.</p>
-      <p class="section-body" style="margin-top:14px;">Every itinerary is crafted with meticulous attention — from halal-certified restaurants to prayer-friendly schedules, from private riad suites to overwater villas with qibla direction. We handle every detail so you can travel with complete peace of mind.</p>
-      <div class="about-pillars">
-        <div class="pillar"><div class="pillar-icon">🕌</div><div class="pillar-title">Halal First</div><div class="pillar-body">Every partner is vetted for halal compliance — dining, stays, and experiences.</div></div>
-        <div class="pillar"><div class="pillar-icon">💎</div><div class="pillar-title">True Luxury</div><div class="pillar-body">5-star properties, private guides, VIP transfers — nothing less.</div></div>
-        <div class="pillar"><div class="pillar-icon">🌙</div><div class="pillar-title">Prayer Ready</div><div class="pillar-body">Qibla directions, prayer mats, and mosques near every stay.</div></div>
-        <div class="pillar"><div class="pillar-icon">✦</div><div class="pillar-title">Bespoke</div><div class="pillar-body">Every journey tailored to your family, your dates, your vision.</div></div>
-      </div>
+    <div class="fr">
+      <div class="f"><label for="fPhone">WhatsApp or phone (optional)</label><input class="input" id="fPhone" type="tel" autocomplete="tel"></div>
+      <div class="f"><label for="fCountry">Country</label>
+        <select class="select" id="fCountry"><option>United States</option><option>Canada</option><option>United Kingdom</option><option>France</option><option>Other</option></select></div>
     </div>
+    <div class="fr">
+      <div class="f"><label for="fRegion">State or province (optional)</label><input class="input" id="fRegion" autocomplete="address-level1"></div>
+      <div class="f"><label for="fGroup">Who is travelling?</label>
+        <select class="select" id="fGroup"><option>Just me, a couple or a family</option><option>A group of 10 travellers</option><option>A group of 15 travellers</option><option>A group of 20 or more</option><option>Not sure yet</option></select></div>
+    </div>
+    <div class="f"><span class="lb">What are you interested in?</span>
+      <div class="radios" role="radiogroup">
+        <label><input type="radio" name="interest" value="odyssey" checked> The Tunisian Odyssey, 13 days</label>
+        <label><input type="radio" name="interest" value="custom"> A custom trip in Tunisia</label>
+        <label><input type="radio" name="interest" value="unsure"> Not sure yet</label>
+      </div></div>
+    <div class="f"><label for="fDates">Preferred travel dates or season (optional)</label><input class="input" id="fDates" placeholder="e.g. February 2027, or flexible"></div>
+    <div class="f"><label for="fNotes">Anything else we should know (optional)</label><textarea class="textarea" id="fNotes" placeholder="Interests, mobility needs, special occasion…"></textarea></div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input id="fWeb" tabindex="-1" autocomplete="off"></label></div>
+    <label class="consent"><input type="checkbox" id="fConsent"><span>I agree that Safart Tunisie may share this inquiry with <span class="opn">Tunisian Blue Sky</span>, the tour operator, so they can prepare my quote. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></span></label>
+    <button class="btn sun block" id="fSend" type="submit">Send my inquiry</button>
+    <p class="msg" id="fMsg" role="status"></p>
+  </form>
   </div>
-</section>
+</div></section>
+</main>
 
-<!-- REVIEWS (Real Firebase) -->
-<section id="reviews" style="padding:80px 48px;background:var(--dark);">
-  <div style="max-width:1200px;margin:0 auto;">
-    <div class="reveal" style="text-align:center;margin-bottom:48px;">
-      <div class="section-eyebrow">Guest Experiences</div>
-      <h2 class="section-title">Real <em>Reviews</em></h2>
-      <p style="font-size:13px;color:var(--text-dim);max-width:480px;margin:0 auto;">From real clients who have travelled with Safart. No filters, no edits.</p>
+<footer><div class="wrap">
+  <div class="foot">
+    <div>
+      <a href="#top" class="brand"><span class="brand-mark"><img src="assets/safart-logo.png" alt=""></span><span id="footBrand">Safart</span></a>
+      <p>Tours shown on this site are designed, operated and sold by <span class="opn">Tunisian Blue Sky</span>. <span class="bn">Safart Tunisie</span> introduces travellers and groups to the operator and passes on your inquiry. Prices are indicative until confirmed in a written quote.</p>
     </div>
-    <div id="reviewsGrid" class="testimonials-grid reveal">
-      <div style="text-align:center;color:var(--text-muted);font-size:12px;grid-column:1/-1;padding:40px;">Loading reviews…</div>
-    </div>
-    <div class="reveal" style="margin-top:48px;background:var(--surface);border:1px solid var(--border);padding:32px;max-width:680px;margin-left:auto;margin-right:auto;margin-top:48px;">
-      <div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:20px;text-align:center;text-transform:uppercase;">Share Your Experience</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
-        <div><label style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:6px;">Your Name</label><input id="rName" type="text" placeholder="Ahmad Al-Rashid" style="width:100%;background:#0a0908;border:1px solid var(--border);color:var(--text);padding:10px 12px;font-family:'Lato',sans-serif;font-size:13px;outline:none;"></div>
-        <div><label style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:6px;">City, Country</label><input id="rCity" type="text" placeholder="Dubai, UAE" style="width:100%;background:#0a0908;border:1px solid var(--border);color:var(--text);padding:10px 12px;font-family:'Lato',sans-serif;font-size:13px;outline:none;"></div>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:6px;">Destination</label>
-        <select id="rDest" style="width:100%;background:#0a0908;border:1px solid var(--border);color:var(--text);padding:10px 12px;font-family:'Lato',sans-serif;font-size:13px;outline:none;">
-          <option value="">Which package did you travel with?</option>
-          <option>Imperial Morocco</option><option>Golden Istanbul</option><option>Maldives Escape</option>
-          <option>Andalusia Dream</option><option>Dubai Elite</option><option>Malaysia Explorer</option>
-        </select>
-      </div>
-      <div style="margin-bottom:12px;">
-        <label style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:6px;">Rating</label>
-        <div id="starRating" style="display:flex;gap:6px;font-size:22px;cursor:pointer;">
-          <span class="star" data-v="1" onclick="setRating(1)" style="color:var(--text-muted);">★</span>
-          <span class="star" data-v="2" onclick="setRating(2)" style="color:var(--text-muted);">★</span>
-          <span class="star" data-v="3" onclick="setRating(3)" style="color:var(--text-muted);">★</span>
-          <span class="star" data-v="4" onclick="setRating(4)" style="color:var(--text-muted);">★</span>
-          <span class="star" data-v="5" onclick="setRating(5)" style="color:var(--text-muted);">★</span>
-        </div>
-      </div>
-      <div style="margin-bottom:16px;">
-        <label style="font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:6px;">Your Review</label>
-        <textarea id="rText" rows="4" placeholder="Tell us about your experience…" style="width:100%;background:#0a0908;border:1px solid var(--border);color:var(--text);padding:10px 12px;font-family:'Lato',sans-serif;font-size:13px;outline:none;resize:vertical;"></textarea>
-      </div>
-      <button onclick="submitReview()" style="background:var(--gold);border:none;color:var(--dark);padding:12px 28px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:.12em;cursor:pointer;text-transform:uppercase;transition:all .2s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">Submit Review ›</button>
-      <p style="font-size:10px;color:var(--text-muted);margin-top:10px;">Reviews are verified by our team before publishing.</p>
-    </div>
+    <nav aria-label="Footer"><a href="#map">Map</a><a href="#odyssey">The Odyssey</a><a href="#inquiry">Inquiry</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
   </div>
-</section>
+  <p class="credit">Monument data: Wikidata (CC0), selected and described by us. Governorate boundaries: OCHA COD-AB (CC BY-IGO). Land outlines: Natural Earth.</p>
+</div></footer>
 
-<!-- FAQ -->
-<section id="faq" style="background:var(--surface);padding:80px 48px;border-top:1px solid var(--border);">
-  <div style="max-width:800px;margin:0 auto;">
-    <div class="reveal" style="text-align:center;margin-bottom:48px;">
-      <div class="section-eyebrow">Questions & Answers</div>
-      <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
-    </div>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.4 4 15.04c0 2.12.55 4.18 1.6 6L4 28l7.14-1.87a12 12 0 0 0 4.9 1.04h.01C22.7 27.17 28 21.78 28 15.04 28 8.4 22.68 3 16.04 3zm0 21.93h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.8 1 1.02-3.7-.23-.38a9.9 9.9 0 0 1-1.52-5.22c0-5.47 4.46-9.92 9.95-9.92 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7.02c0 5.47-4.46 9.9-9.92 9.9zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg></a>
 
-    <!-- Static FAQs -->
-    <div id="faqList" class="reveal">
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Is all food on these packages halal-certified? <span class="faq-arrow">↓</span></div>
-        <div class="faq-a">Yes — every restaurant, hotel dining experience, and catered meal included in our packages is halal-certified or verified halal by our team on the ground. We do not work with any supplier that cannot provide halal assurance. In countries like Morocco, Turkey, and Malaysia this is straightforward as halal is the default. In Spain and Maldives we have specifically vetted every dining partner.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Are international flights included in the price? <span class="faq-arrow">↓</span></div>
-        <div class="faq-a">No — all package prices shown are "land only," meaning they cover accommodation, in-country transport, guides, activities, and meals as specified. International flights are not included because flight prices vary enormously depending on your departure city and dates. We can assist with flight recommendations and sometimes secure discounted rates through our airline partners.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Can packages be customised for our family's specific needs? <span class="faq-arrow">↓</span></div>
-        <div class="faq-a">Absolutely — in fact, customisation is at the heart of what we do. Every package can be adjusted for group size, travel dates, duration, accommodation category, dietary requirements beyond halal (allergies, preferences), wheelchair accessibility, children's ages, and any other specific need. Contact us and we will build an itinerary around your family specifically.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">How do I pay and is it secure? <span class="faq-arrow">↓</span></div>
-        <div class="faq-a">We typically require a 30% deposit to confirm your booking, with the balance due 6–8 weeks before departure. We accept bank transfer, credit card, and other payment methods depending on your location. All payments are processed securely and receipts are provided. Our payment terms and cancellation policy are explained fully before any commitment is required.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">What if I need to cancel or change my booking? <span class="faq-arrow">↓</span></div>
-        <div class="faq-a">We understand that plans change. Our cancellation policy is: full refund minus deposit if cancelled more than 60 days before departure; 50% refund between 30–60 days; no refund within 30 days (though we will always try to reschedule). We strongly recommend travel insurance, which we can help you obtain.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Are prayer facilities available throughout the journey? <span class="faq-arrow">↓</span></div>
-        <div class="faq-a">Yes — this is a non-negotiable part of every Safart package. Every hotel is vetted for proximity to a mosque or prayer room. Prayer mats and Qibla direction are requested for every room. Itineraries are designed around prayer times, not against them. On group excursion days, prayer breaks are built into the schedule. We have never had a client miss a prayer on a Safart package.</div>
-      </div>
-
-      <!-- Community Questions (Firebase) -->
-      <div id="communityFaqs"></div>
-    </div>
-
-    <!-- Ask a question form -->
-    <div class="reveal" style="margin-top:40px;border:1px solid var(--border);padding:28px 24px;background:var(--dark);">
-      <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:.16em;color:var(--gold);margin-bottom:16px;text-transform:uppercase;">Ask a Question</div>
-      <input id="faqName" type="text" placeholder="Your name" style="width:100%;background:#0a0908;border:1px solid var(--border);color:var(--text);padding:9px 12px;font-family:'Lato',sans-serif;font-size:13px;outline:none;margin-bottom:10px;">
-      <textarea id="faqQuestion" rows="3" placeholder="What would you like to know?" style="width:100%;background:#0a0908;border:1px solid var(--border);color:var(--text);padding:9px 12px;font-family:'Lato',sans-serif;font-size:13px;outline:none;resize:vertical;margin-bottom:12px;"></textarea>
-      <button onclick="submitFaq()" style="background:transparent;border:1px solid var(--gold);color:var(--gold);padding:10px 22px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;cursor:pointer;text-transform:uppercase;transition:all .2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='transparent'">Submit Question ›</button>
-      <p style="font-size:10px;color:var(--text-muted);margin-top:8px;">Our team replies within 24 hours. Answered questions appear publicly to help others.</p>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS (kept for structure but replaced by real reviews above) -->
-<section class="testimonials-section" style="display:none;"></section>
-
-<!-- CONTACT -->
-<section id="contact" class="contact-section">
-  <div class="contact-grid">
-    <div class="reveal">
-      <div class="section-eyebrow">Get in Touch</div>
-      <h2 class="section-title">Begin Your<br><em>Journey</em></h2>
-      <p class="section-body" style="margin-bottom:32px;">Tell us about your dream trip and one of our consultants will craft a bespoke proposal within 24 hours — completely free, no obligation.</p>
-      <div class="contact-form">
-        <div class="form-row">
-          <div class="form-field"><label>First Name</label><input type="text" id="fname" placeholder="Ahmad"></div>
-          <div class="form-field"><label>Last Name</label><input type="text" id="lname" placeholder="Al-Rashid"></div>
-        </div>
-        <div class="form-field"><label>Email</label><input type="email" id="femail" placeholder="your@email.com"></div>
-        <div class="form-field"><label>Destination Interest</label>
-          <select id="fdest">
-            <option value="">Select a destination…</option>
-            <option>Imperial Morocco</option>
-            <option>Golden Istanbul</option>
-            <option>Maldives Escape</option>
-            <option>Andalusia Dream</option>
-            <option>Dubai Elite</option>
-            <option>Malaysia Explorer</option>
-            <option>Custom / Not sure yet</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <div class="form-field"><label>Travel Type</label>
-            <select id="ftype">
-              <option value="">Select…</option>
-              <option>Honeymoon</option>
-              <option>Family</option>
-              <option>Couple</option>
-              <option>Solo</option>
-              <option>Group</option>
-            </select>
-          </div>
-          <div class="form-field"><label>Approx. Budget (per person)</label>
-            <select id="fbudget">
-              <option value="">Select…</option>
-              <option>€1,500 – €2,500</option>
-              <option>€2,500 – €4,000</option>
-              <option>€4,000 – €6,000</option>
-              <option>€6,000+</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-field"><label>Message (optional)</label><textarea id="fmsg" placeholder="Tell us about your dream journey…"></textarea></div>
-        <button class="form-submit" onclick="submitForm()">Send Inquiry ›</button>
-        <div class="form-success" id="formSuccess">✦ &nbsp; Thank you — we'll be in touch within 24 hours.</div>
-      </div>
-    </div>
-    <div class="contact-info reveal">
-      <div class="contact-info-block">
-        <div class="ci-label">WhatsApp</div>
-        <div class="ci-value">Our fastest response channel. Message us directly for immediate assistance.</div>
-        <a class="wa-cta" href="https://wa.me/21656977718?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20a%20Safar%20Travel%20package." target="_blank" rel="noopener">💬 &nbsp; +216 56 977 718</a>
-      </div>
-      <div class="contact-info-block">
-        <div class="ci-label">AI Concierge</div>
-        <div class="ci-value">Chat with Layla — our AI concierge — anytime. She'll answer your questions and recommend the perfect package instantly.</div>
-        <button onclick="openChat('')" style="background:transparent;border:1px solid var(--border-strong);color:var(--gold);padding:11px 20px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.12em;cursor:pointer;margin-top:8px;transition:all .2s;text-transform:uppercase;" onmouseover="this.style.background='var(--gold-pale)'" onmouseout="this.style.background='transparent'">✦ &nbsp; Chat with Layla</button>
-      </div>
-      <div class="contact-info-block">
-        <div class="ci-label">Response Time</div>
-        <div class="ci-value">All inquiries are responded to within 24 hours. For urgent bookings, WhatsApp is recommended.</div>
-      </div>
-      <div class="contact-info-block">
-        <div class="ci-label">Based In</div>
-        <div class="ci-value">Tunisia &nbsp;·&nbsp; Serving clients across Europe, the Middle East & North Africa</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="footer-logo"><img src="assets/safart-logo.png" alt="Safart" style="width:20px;height:20px;object-fit:contain;"> Safart</div>
-        <div class="footer-tagline">Luxury halal travel experiences crafted for the discerning Muslim traveller. Where faith and adventure meet.</div>
-      </div>
-      <div>
-        <div class="footer-col-title">Destinations</div>
-        <div class="footer-links">
-          <a href="packages.html">Imperial Morocco</a>
-          <a href="packages.html">Golden Istanbul</a>
-          <a href="packages.html">Maldives Escape</a>
-          <a href="packages.html">Andalusia Dream</a>
-          <a href="packages.html">Dubai Elite</a>
-          <a href="packages.html">Malaysia Explorer</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title">Company</div>
-        <div class="footer-links">
-          <a href="#about">About Us</a>
-          <a href="#halal">Halal Promise</a>
-          <a href="blog.html">Travel Journal</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-          <a href="https://wa.me/21656977718" target="_blank">WhatsApp</a>
-        </div>
-      </div>
-      <div>
-        <div class="footer-col-title">Contact</div>
-        <div class="footer-links">
-          <a href="https://wa.me/21656977718" target="_blank">+216 56 977 718</a>
-          <a href="#contact">Send Inquiry</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">© 2025 Safart · All rights reserved</div>
-      <div class="footer-legal">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- COOKIE BANNER -->
-<div id="cookieBanner">
-  <div class="cookie-text">
-    We use cookies to improve your experience and analyse site traffic. By continuing, you agree to our <a href="#">Privacy Policy</a>. Your data is never sold.
-  </div>
-  <div class="cookie-btns">
-    <button class="cookie-accept" onclick="acceptCookies()">Accept All</button>
-    <button class="cookie-decline" onclick="declineCookies()">Essential Only</button>
-  </div>
-</div>
-
-<!-- WHATSAPP FAB -->
-<a class="wa-fab" href="https://wa.me/21656977718?text=Hello!%20I%27d%20like%20to%20enquire%20about%20a%20Safar%20Travel%20package." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  <div class="wa-fab-label">Chat on WhatsApp</div>
-</a>
-
-<!-- CHAT FAB -->
-<button class="chat-fab" onclick="toggleChat()" id="chatFab">
-  <span id="chatFabIcon">✦</span>
-  <div class="chat-fab-label">Chat with Layla</div>
-</button>
-
-<!-- CHAT WINDOW -->
-<div class="chat-window" id="chatWindow">
-  <iframe class="chat-iframe" id="chatFrame" src="safar-chat.html" title="Safart AI Concierge"></iframe>
-</div>
-
+<script src="site-data.js"></script>
+<script src="tunisia-map.js"></script>
 <script>
-// ── COOKIE BANNER ──
-function showCookieBanner(){
-  if(!localStorage.getItem('safar_cookie_consent')){
-    setTimeout(()=>document.getElementById('cookieBanner').classList.add('show'),1500);
+(function () {
+'use strict';
+const S = window.SITE, PLACES = window.PLACES, MAP = window.TN_MAP, OD = S.odyssey;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+const TYPES = { roman: 'Roman', punic: 'Punic', islamic: 'Islamic heritage', berber: 'Berber', nature: 'Nature', heritage: 'Heritage', museum: 'Museum', coast: 'Coast', experience: 'Experience' };
+const waLink = (text) => 'https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(text);
+
+/* ---------- brand and WhatsApp ---------- */
+document.querySelectorAll('.opn').forEach((e) => (e.textContent = S.operator.name));
+document.querySelectorAll('.bn').forEach((e) => (e.textContent = S.brand.name));
+$('brandName').textContent = S.brand.name; $('footBrand').textContent = S.brand.name;
+const hello = 'Hello ' + S.brand.name + ', I would like information about touring Tunisia.';
+['waTop', 'waSide', 'fab'].forEach((id) => ($(id).href = waLink(hello)));
+document.title = S.brand.name + ' · Sun, sea and Sahara';
+
+/* ---------- state ---------- */
+const state = { locked: null, hover: null, wish: new Map(), route: false };
+try { JSON.parse(sessionStorage.getItem('sbs-wish') || '[]').forEach((w) => state.wish.set(w.k, w)); } catch (e) {}
+const saveWish = () => { try { sessionStorage.setItem('sbs-wish', JSON.stringify([...state.wish.values()])); } catch (e) {} };
+const govByFr = new Map(MAP.govs.map((g) => [g.fr, g]));
+const govById = new Map(MAP.govs.map((g) => [g.id, g]));
+
+/* ---------- map ---------- */
+const svg = $('svg'), stage = $('stage'), tip = $('tip');
+const X = (lng) => MAP.tx + MAP.s * lng * Math.PI / 180;
+const Y = (lat) => MAP.ty - MAP.s * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+const FULL_AR = MAP.w / MAP.h, ZOOM_AR = 1.12;          // the stage is tall for all of Tunisia, and wide on phones once a governorate is open
+let curAR = FULL_AR;
+let vb = { x: 0, y: 0, w: MAP.w, h: MAP.h }, raf = 0;
+const setVB = (v) => { vb = v; svg.setAttribute('viewBox', v.x + ' ' + v.y + ' ' + v.w + ' ' + v.h); };
+const setAR = (ar) => { curAR = ar; stage.style.aspectRatio = String(ar); };
+function fitFull(ar) {                                    // a viewBox that shows the whole country in a stage of aspect ar
+  let w = MAP.w, h = MAP.h;
+  if (ar > FULL_AR) w = MAP.h * ar; else h = MAP.w / ar;
+  return { x: (MAP.w - w) / 2, y: (MAP.h - h) / 2, w, h };
+}
+
+function smoothPath(pts) {
+  let d = 'M' + pts[0][0].toFixed(1) + ',' + pts[0][1].toFixed(1);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += 'C' + c1[0].toFixed(1) + ',' + c1[1].toFixed(1) + ' ' + c2[0].toFixed(1) + ',' + c2[1].toFixed(1) + ' ' + p2[0].toFixed(1) + ',' + p2[1].toFixed(1);
   }
+  return d;
 }
-function acceptCookies(){localStorage.setItem('safar_cookie_consent','accepted');document.getElementById('cookieBanner').classList.remove('show');}
-function declineCookies(){localStorage.setItem('safar_cookie_consent','essential');document.getElementById('cookieBanner').classList.remove('show');}
-showCookieBanner();
 
-// ── STAR RATING ──
-let selectedRating = 0;
-function setRating(v){
-  selectedRating=v;
-  document.querySelectorAll('.star').forEach(s=>{
-    s.style.color = parseInt(s.dataset.v)<=v ? 'var(--gold)' : 'var(--text-muted)';
+function buildMap() {
+  setAR(FULL_AR); setVB({ x: 0, y: 0, w: MAP.w, h: MAP.h });
+  const stops = OD.route.map((r) => [X(r[2]), Y(r[1])]);
+  const labels = [['Mediterranean Sea', 11.2, 37.55, 's'], ['Algeria', 7.75, 34.9, 'c'], ['Libya', 11.35, 31.2, 'c']]
+    .map((l) => ({ t: l[0], x: X(l[1]), y: Y(l[2]), c: l[3] })).filter((l) => l.x > 30 && l.x < MAP.w - 30 && l.y > 12 && l.y < MAP.h - 12);
+  svg.innerHTML =
+    '<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + MAP.h + '"><stop offset="0" stop-color="#0E7C8C"/><stop offset="1" stop-color="#D2601A"/></linearGradient></defs>' +
+    '<rect class="sea" x="-400" y="-400" width="' + (MAP.w + 800) + '" height="' + (MAP.h + 800) + '" id="seaBg"/>' +
+    '<path class="land" d="' + MAP.land + '"/>' +
+    '<g id="gLbl">' + labels.map((l) => '<text class="lbl ' + l.c + '" x="' + l.x.toFixed(1) + '" y="' + l.y.toFixed(1) + '">' + esc(l.t) + '</text>').join('') + '</g>' +
+    '<g id="gGovs">' + MAP.govs.map((g) =>
+      '<path class="gov" data-id="' + g.id + '" d="' + g.d + '" tabindex="0" role="button" aria-label="' + esc(g.fr) + ', ' + ((PLACES[g.fr] && PLACES[g.fr].sites.length) || 0) + ' places"></path>').join('') + '</g>' +
+    '<g id="gRoute" visibility="hidden"><path class="route" d="' + smoothPath(stops) + '"/>' +
+      stops.map((p) => '<circle class="stop" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.6"/>').join('') + '</g>' +
+    '<g id="gPins"></g>';
+
+  svg.querySelectorAll('.gov').forEach((el) => {
+    const g = govById.get(el.dataset.id);
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch' || e.pointerType === 'pen') return; hover(g, e); });
+    el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') moveTip(e); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') unhover(g); });
+    el.addEventListener('focus', () => { if (!state.locked && !isMobile()) hover(g); });
+    el.addEventListener('blur', () => unhover(g));
+    el.addEventListener('click', (e) => { e.stopPropagation(); select(g, true); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g, true); } });
   });
+  $('seaBg').addEventListener('click', () => { if (state.locked) reset(); });
 }
 
-// ── FAQ TOGGLE ──
-function toggleFaq(el){
-  el.classList.toggle('open');
-  const a = el.nextElementSibling;
-  a.classList.toggle('open');
+function moveTip(e) {
+  const r = stage.getBoundingClientRect();
+  tip.style.left = Math.max(4, Math.min(e.clientX - r.left + 14, r.width - tip.offsetWidth - 6)) + 'px';
+  tip.style.top = (e.clientY - r.top + 14) + 'px';
+}
+function hover(g, e) {
+  state.hover = g.id;
+  svg.querySelector('.gov[data-id="' + g.id + '"]').classList.add('hv');
+  tip.textContent = g.fr; tip.hidden = false;
+  if (e) moveTip(e); else { tip.style.left = '10px'; tip.style.top = '10px'; }
+  if (!state.locked) renderPanel(g, true);
+}
+function unhover(g) {
+  state.hover = null;
+  svg.querySelector('.gov[data-id="' + g.id + '"]').classList.remove('hv');
+  tip.hidden = true;
+  if (!state.locked) renderPanel(null);
 }
 
-// ── HAMBURGER MENU ──
-function toggleMenu(){
-  const menu = document.getElementById('navMenu');
-  const btn = document.getElementById('hamburger');
-  menu.classList.toggle('open');
-  btn.classList.toggle('open');
-  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+function tween(to, done) {
+  cancelAnimationFrame(raf);
+  if (reduce) { setVB(to); if (done) done(); return; }
+  const from = { ...vb }, t0 = performance.now(), dur = 520;
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    setVB({ x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e, w: from.w + (to.w - from.w) * e, h: from.h + (to.h - from.h) * e });
+    if (p < 1) raf = requestAnimationFrame(step); else if (done) done();
+  };
+  raf = requestAnimationFrame(step);
 }
-function closeMenu(){
-  document.getElementById('navMenu').classList.remove('open');
-  document.getElementById('hamburger').classList.remove('open');
-  document.body.style.overflow = '';
+function targetFor(g, ar) {
+  const [x0, y0, x1, y1] = g.bb, bw = x1 - x0, bh = y1 - y0;
+  let w = Math.max(bw * 1.7, MAP.w * 0.3), h = w / ar;
+  if (h < bh * 1.55) { h = bh * 1.55; w = h * ar; }
+  return { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h };
 }
-// Close menu on escape key
-document.addEventListener('keydown', e => { if(e.key==='Escape') closeMenu(); });
+const toMapTop = () => $('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 
-// ── NAV SCROLL ──
-window.addEventListener('scroll',()=>{
-  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+function select(g, animate) {
+  state.locked = g.id;
+  svg.classList.add('locked');
+  svg.querySelectorAll('.gov').forEach((el) => el.classList.toggle('sel', el.dataset.id === g.id));
+  $('govSel').value = g.fr; $('resetBtn').hidden = false; tip.hidden = true;
+  renderPanel(g, false);
+  clearPins();
+  const ar = isMobile() ? ZOOM_AR : FULL_AR;
+  if (ar !== curAR) { setAR(ar); setVB(fitFull(ar)); }   // phones: the map turns landscape so the list sits right under it
+  const to = targetFor(g, ar);
+  if (animate) tween(to, () => drawPins(g)); else { setVB(to); drawPins(g); }
+  if (animate && isMobile()) toMapTop();
+}
+function reset(scroll) {
+  state.locked = null;
+  svg.classList.remove('locked');
+  svg.querySelectorAll('.gov').forEach((el) => el.classList.remove('sel'));
+  $('govSel').value = ''; $('resetBtn').hidden = true;
+  clearPins();
+  if (curAR !== FULL_AR) { setAR(FULL_AR); setVB({ x: 0, y: 0, w: MAP.w, h: MAP.h }); }
+  else tween({ x: 0, y: 0, w: MAP.w, h: MAP.h });
+  renderPanel(null);
+  if (scroll !== false && isMobile()) toMapTop();
+}
+
+/* ---------- pins for the selected governorate ---------- */
+const clearPins = () => { $('gPins').innerHTML = ''; };
+function drawPins(g) {
+  const data = PLACES[g.fr]; if (!data) return;
+  const k = 1 / svg.getScreenCTM().a;               // user units per screen pixel
+  const R = 30 * k;
+  const pts = [];
+  data.sites.forEach((s, i) => { if (s.ll) pts.push({ i, tx: X(s.ll[1]), ty: Y(s.ll[0]), x: X(s.ll[1]), y: Y(s.ll[0]), s }); });
+  for (let it = 0; it < 120; it++) {
+    let moved = false;
+    for (let a = 0; a < pts.length; a++) for (let b = a + 1; b < pts.length; b++) {
+      let dx = pts[b].x - pts[a].x, dy = pts[b].y - pts[a].y, d = Math.hypot(dx, dy);
+      if (d < R) {
+        if (d < 0.001) { const an = a * 2.4 + b * 1.1; dx = Math.cos(an); dy = Math.sin(an); d = 1; }
+        const push = (R - d) / 2 + 0.01 * k, ux = dx / d, uy = dy / d;
+        pts[a].x -= ux * push; pts[a].y -= uy * push; pts[b].x += ux * push; pts[b].y += uy * push; moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const out = [];
+  pts.forEach((p) => { if (Math.hypot(p.x - p.tx, p.y - p.ty) > 3 * k) out.push('<line class="lead" x1="' + p.tx + '" y1="' + p.ty + '" x2="' + p.x + '" y2="' + p.y + '"/>'); });
+  pts.forEach((p) => {
+    const wish = state.wish.has(g.fr + '|' + p.s.n) ? ' wish' : '';
+    out.push('<g class="pin' + wish + '" data-i="' + p.i + '" transform="translate(' + p.x.toFixed(2) + ',' + p.y.toFixed(2) + ') scale(' + k.toFixed(4) + ')"><circle r="13"/><text y="0.5">' + (p.i + 1) + '</text></g>');
+  });
+  $('gPins').innerHTML = out.join('');
+}
+
+/* ---------- panel ---------- */
+const mapsUrl = (ll) => 'https://www.google.com/maps/search/?api=1&query=' + ll[0] + ',' + ll[1];
+function renderPanel(g, preview) {
+  const p = $('panel');
+  if (!g) {
+    const u = [];
+    Object.entries(PLACES).forEach(([gov, d]) => d.sites.forEach((s) => { if (s.u) u.push({ gov, n: s.n }); }));
+    const total = Object.values(PLACES).reduce((n, d) => n + d.sites.length, 0);
+    p.innerHTML =
+      '<h2>Explore the map</h2><p class="p-lede">Hover a governorate to preview what to visit there, or tap it on a phone. Choose one to zoom in, see the places on the map and add them to your wishlist.</p>' +
+      '<div class="stat"><div><b>24</b>governorates</div><div><b>' + total + '</b>places featured</div><div><b>' + u.length + '</b>UNESCO sites</div></div>' +
+      '<h3 class="h3d">Start with the UNESCO sites</h3>' +
+      '<ul class="unesco-list">' + u.map((x) => '<li><button type="button" data-go="' + esc(x.gov) + '"><span>' + esc(x.n) + '</span><small>' + esc(x.gov) + '</small></button></li>').join('') + '</ul>';
+    return;
+  }
+  const d = PLACES[g.fr] || { sites: [], note: '', odyssey: '', ar: g.ar };
+  const od = d.odyssey ? '<span class="tag o">On the Odyssey' + (d.odyssey === 'En route' ? '' : ' · ' + esc(d.odyssey)) + '</span>' : '';
+  const sites = d.sites.map((s, i) => {
+    const key = g.fr + '|' + s.n, on = state.wish.has(key);
+    return '<li class="site" data-i="' + i + '"><span class="site-n">' + (i + 1) + '</span><div><h3>' + esc(s.n) + '</h3>' +
+      '<div>' + (s.u ? '<span class="tag u">UNESCO</span>' : '') + (s.o ? '<span class="tag o">Odyssey</span>' : '') + '<span class="tag">' + esc(TYPES[s.t] || s.t) + '</span></div>' +
+      '<p>' + esc(s.d) + '</p><div class="acts"><button type="button" class="wish" data-wish="' + esc(key) + '" aria-pressed="' + on + '">' + (on ? '✓ On your wishlist' : '+ Add to wishlist') + '</button>' +
+      (s.ll ? '<a class="maplink" href="' + mapsUrl(s.ll) + '" target="_blank" rel="noopener">Open in Google Maps</a>' : '') + '</div></div></li>';
+  }).join('');
+  p.innerHTML =
+    (preview ? '' : '<button type="button" class="back" data-reset>← All Tunisia</button>') +
+    '<h2>' + esc(g.fr) + '<span class="ar" lang="ar" dir="rtl">' + esc(d.ar || g.ar) + '</span></h2>' + od +
+    (d.note ? '<p class="p-lede">' + esc(d.note) + '</p>' : '') +
+    (preview ? '<p class="hint">Click the governorate to zoom in and add places to your wishlist.</p>' : '') +
+    '<ol class="sites">' + sites + '</ol>';
+}
+$('panel').addEventListener('click', (e) => {
+  const t = e.target.closest('[data-go],[data-wish],[data-reset]'); if (!t) return;
+  if (t.dataset.reset !== undefined) { reset(true); return; }
+  if (t.dataset.go) { const g = govByFr.get(t.dataset.go); if (g) select(g, true); return; }
+  if (t.dataset.wish) toggleWish(t.dataset.wish);
+});
+$('panel').addEventListener('pointerover', (e) => {
+  const li = e.target.closest('.site'); const pins = $('gPins');
+  pins.querySelectorAll('.pin.on').forEach((n) => n.classList.remove('on'));
+  if (li && state.locked) { const n = pins.querySelector('.pin[data-i="' + li.dataset.i + '"]'); if (n) n.classList.add('on'); }
 });
 
-// ── REVEAL ON SCROLL ──
-const observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-// ── CHAT ──
-let chatOpen=false;
-function toggleChat(){
-  chatOpen=!chatOpen;
-  document.getElementById('chatWindow').classList.toggle('open',chatOpen);
-  document.getElementById('chatFabIcon').textContent=chatOpen?'✕':'✦';
+/* ---------- wishlist ---------- */
+function toggleWish(key) {
+  if (state.wish.has(key)) state.wish.delete(key);
+  else { const [gov, name] = key.split('|'); state.wish.set(key, { k: key, gov, n: name }); }
+  saveWish(); refreshWish();
+  if (state.locked) { const g = govById.get(state.locked); renderPanel(g, false); drawPins(g); }
 }
-function openChat(topic){
-  if(!chatOpen){chatOpen=true;document.getElementById('chatWindow').classList.add('open');document.getElementById('chatFabIcon').textContent='✕';}
-  if(topic){
-    setTimeout(()=>{
-      try{
-        const frame=document.getElementById('chatFrame');
-        frame.contentWindow.sendMessage('I\'m interested in the '+topic);
-      }catch(e){}
-    },600);
-  }
+function refreshWish() {
+  const n = state.wish.size;
+  $('wishN').textContent = n; $('wishPill').hidden = n === 0;
+  $('wishChips').innerHTML = n ? [...state.wish.values()].map((w) => '<span class="chip">' + esc(w.n) + ' <small>(' + esc(w.gov) + ')</small><button type="button" data-rm="' + esc(w.k) + '" aria-label="Remove ' + esc(w.n) + '">×</button></span>').join('') : '<span class="none">Nothing yet.</span>';
 }
+$('wishChips').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) toggleWish(b.dataset.rm); });
 
-// ── FIREBASE REVIEWS & FAQ ──
-async function loadFirebase() {
-  try {
-    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-    const { getFirestore, collection, addDoc, getDocs, query, where, orderBy, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
-    const firebaseConfig = {
-      apiKey:"AIzaSyBnmsBg4oWAMiNSB1KoKaNw1dEirQEGwnc",
-      authDomain:"safar-tours-1-1.firebaseapp.com",
-      projectId:"safar-tours-1-1",
-      storageBucket:"safar-tours-1-1.firebasestorage.app",
-      messagingSenderId:"1089755853609",
-      appId:"1:1089755853609:web:97cf0c4918a3bbbe87fd38"
-    };
-    const app = initializeApp(firebaseConfig, 'main-site');
-    const db = getFirestore(app);
-    window._db = db;
-    window._addDoc = addDoc;
-    window._collection = collection;
-    window._serverTimestamp = serverTimestamp;
+/* ---------- controls ---------- */
+MAP.govs.slice().sort((a, b) => a.fr.localeCompare(b.fr)).forEach((g) => { const o = document.createElement('option'); o.value = g.fr; o.textContent = g.fr; $('govSel').appendChild(o); });
+$('govSel').addEventListener('change', (e) => { const g = govByFr.get(e.target.value); if (g) select(g, true); else reset(false); });
+$('resetBtn').addEventListener('click', () => reset(true));
+function setRoute(on) {
+  state.route = on;
+  $('gRoute').setAttribute('visibility', on ? 'visible' : 'hidden');
+  $('routeBtn').setAttribute('aria-pressed', String(on));
+  $('routeBtn').textContent = on ? 'Hide the Odyssey route' : 'Show the Odyssey route';
+  $('legend').hidden = !on;
+}
+$('routeBtn').addEventListener('click', () => setRoute(!state.route));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state.locked) reset(false); });
+let rz, lastMobile = isMobile();
+window.addEventListener('resize', () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => {
+    const m = isMobile();
+    if (state.locked) { if (m !== lastMobile) select(govById.get(state.locked), false); else drawPins(govById.get(state.locked)); }
+    else if (m !== lastMobile && curAR !== FULL_AR) reset(false);
+    lastMobile = m;
+  }, 150);
+});
 
-    // Load approved reviews
-    try {
-      const q = query(collection(db,'reviews'), where('approved','==',true), orderBy('createdAt','desc'));
-      const snap = await getDocs(q);
-      const grid = document.getElementById('reviewsGrid');
-      if(snap.empty){
-        grid.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-size:12px;grid-column:1/-1;padding:30px;">Be the first to leave a review ✦</div>';
-      } else {
-        grid.innerHTML = '';
-        snap.forEach(d => {
-          const r = d.data();
-          const stars = '★'.repeat(r.rating||5) + '☆'.repeat(5-(r.rating||5));
-          const card = document.createElement('div');
-          card.className = 'testi-card';
-          card.innerHTML = `<div class="testi-stars" style="color:var(--gold)">${stars}</div><div class="testi-text">"${r.text}"</div><div class="testi-author">${r.name}</div><div class="testi-origin">${r.city}${r.destination?' · '+r.destination:''}</div>`;
-          grid.appendChild(card);
-        });
-      }
-    } catch(e){ console.log('Reviews load:', e.message); }
-
-    // Load approved community FAQs
-    try {
-      const q2 = query(collection(db,'faqs'), where('approved','==',true), orderBy('createdAt','desc'));
-      const snap2 = await getDocs(q2);
-      const container = document.getElementById('communityFaqs');
-      snap2.forEach(d => {
-        const f = d.data();
-        const div = document.createElement('div');
-        div.className = 'faq-item';
-        div.innerHTML = `<div class="faq-q" onclick="toggleFaq(this)">${f.name} asks: ${f.question} <span class="faq-arrow">↓</span></div><div class="faq-a">${f.answer||'<em class="faq-pending">Our team is preparing an answer…</em>'}</div>`;
-        container.appendChild(div);
-      });
-    } catch(e){ console.log('FAQs load:', e.message); }
-
-  } catch(e){ console.log('Firebase load error:', e.message); }
+/* ---------- Odyssey section ---------- */
+function renderOdyssey() {
+  const usd = (n) => '$' + n.toLocaleString('en-US');
+  $('odysseyBox').innerHTML =
+    '<span class="badge">' + esc(OD.badge) + '</span>' +
+    '<h2 class="sec-h">' + esc(OD.title) + '<br><span style="color:var(--terra);font-size:.6em;font-style:italic;font-weight:300;">' + esc(OD.subtitle) + '</span></h2>' +
+    '<p class="sec-p">' + esc(OD.intro) + '</p>' +
+    '<div class="facts"><div><b>' + OD.days + '</b>days</div><div><b>' + OD.nights + '</b>nights</div><div><b>4–5</b>star hotels</div><div><b>1</b>local guide throughout</div></div>' +
+    '<div class="pillars">' + OD.pillars.map((p) => '<div><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></div>').join('') + '</div>' +
+    '<div class="regions">' + OD.regions.map((r) => '<article class="region"><span class="d">' + esc(r.days) + '</span><h3>' + esc(r.name) + '</h3><div class="s">' + esc(r.stops) + '</div><p>' + esc(r.text) + '</p></article>').join('') + '</div>' +
+    '<button class="linkbtn" type="button" id="seeRoute">See the route on the map ↑</button>' +
+    (S.showPrices ? '<h3 class="h3s" style="margin-top:56px;">Group pricing</h3>' +
+      '<div class="prices">' + OD.prices.map((p) => '<div class="price' + (p.featured ? ' f' : '') + '"><div class="l">' + esc(p.label) + '<small>' + esc(p.free) + '</small></div><div class="v">' + usd(p.usd) + ' <small>per person</small></div></div>').join('') + '</div>' +
+      '<p class="price-note">Single room supplement: ' + usd(OD.singleSupplementUsd) + '. ' + esc(OD.priceNote) + '</p>' : '') +
+    '<div class="two"><div><h3>Included</h3><ul class="chk">' + OD.included.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' +
+    '<div><h3>Not included</h3><ul class="chk no">' + OD.excluded.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div>' +
+    '<div class="stays"><h3>Where you stay</h3><div class="stay-g">' + OD.stays.map((s) => '<div class="stay"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>').join('') + '</div>' +
+    '<p class="price-note">Hotels are confirmed by the operator when your quote is prepared.</p></div>' +
+    '<div style="margin-top:40px;max-width:340px;"><a class="btn sun block" href="#inquiry" id="odyCta">Request a quote</a></div>';
+  $('seeRoute').addEventListener('click', () => { setRoute(true); toMapTop(); });
+  $('odyCta').addEventListener('click', () => { document.querySelector('input[name="interest"][value="odyssey"]').checked = true; });
 }
 
-window.submitReview = async function() {
-  const name = document.getElementById('rName').value.trim();
-  const city = document.getElementById('rCity').value.trim();
-  const dest = document.getElementById('rDest').value;
-  const text = document.getElementById('rText').value.trim();
-  if(!name||!text){ alert('Please fill in your name and review.'); return; }
-  if(selectedRating === 0){ alert('Please select a star rating.'); return; }
-  if(!window._db){ alert('Connection error. Please try again.'); return; }
-  try {
-    await window._addDoc(window._collection(window._db,'reviews'),{
-      name, city, destination:dest, text, rating:selectedRating,
-      approved:false, createdAt:window._serverTimestamp()
-    });
-    document.getElementById('rName').value='';
-    document.getElementById('rCity').value='';
-    document.getElementById('rText').value='';
-    document.getElementById('rDest').value='';
-    setRating(0);
-    alert('Thank you! Your review will be published after verification.');
-  } catch(e){ alert('Error submitting. Please try again.'); }
-};
-
-window.submitFaq = async function() {
-  const name = document.getElementById('faqName').value.trim();
-  const question = document.getElementById('faqQuestion').value.trim();
-  if(!name||!question){ alert('Please fill in your name and question.'); return; }
-  if(!window._db){ alert('Connection error. Please try again.'); return; }
-  try {
-    await window._addDoc(window._collection(window._db,'faqs'),{
-      name, question, answer:null, approved:false, createdAt:window._serverTimestamp()
-    });
-    document.getElementById('faqName').value='';
-    document.getElementById('faqQuestion').value='';
-    alert('Question submitted! Our team will answer within 24 hours.');
-  } catch(e){ alert('Error submitting. Please try again.'); }
-};
-
-loadFirebase();
-
-// ── EMAILJS ──
-(function(){
+/* ---------- inquiry ---------- */
+const INTEREST = { odyssey: 'The Tunisian Odyssey', custom: 'Custom Tunisia trip', unsure: 'Tunisia (not sure yet)' };
+function inquiryData() {
+  const val = (id) => $(id).value.trim();
+  const interest = document.querySelector('input[name="interest"]:checked').value;
+  const wish = [...state.wish.values()];
+  const lines = [
+    'Tunisia tour inquiry',
+    'Interested in: ' + INTEREST[interest],
+    'Travelling: ' + $('fGroup').value,
+    'From: ' + [val('fRegion'), $('fCountry').value].filter(Boolean).join(', '),
+    'Dates: ' + (val('fDates') || 'not given'),
+    'Wishlist: ' + (wish.length ? wish.map((w) => w.n + ' (' + w.gov + ')').join('; ') : 'none'),
+    val('fPhone') ? 'Phone: ' + val('fPhone') : '',
+    val('fNotes') ? 'Notes: ' + val('fNotes') : ''
+  ].filter(Boolean);
+  return { name: val('fName'), email: val('fEmail'), interest, wish, message: lines.join('\n') };
+}
+(function preload() {
   const s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-  s.onload = () => emailjs.init('ASkbpub2K3PzOM8Tt');
+  s.onload = () => { try { emailjs.init(S.emailjs.publicKey); } catch (e) {} };
   document.head.appendChild(s);
 })();
-
-async function submitForm(){
-  const fname  = document.getElementById('fname').value.trim();
-  const lname  = document.getElementById('lname').value.trim();
-  const email  = document.getElementById('femail').value.trim();
-  const dest   = document.getElementById('fdest').value;
-  const type   = document.getElementById('ftype').value;
-  const budget = document.getElementById('fbudget').value;
-  const msg    = document.getElementById('fmsg').value.trim();
-
-  if(!fname || !email){ alert('Please fill in your name and email.'); return; }
-
-  const btn = document.querySelector('.form-submit');
-  btn.textContent = 'Sending…';
-  btn.disabled = true;
-
-  const params = {
-    name: `${fname} ${lname}`.trim(),
-    email,
-    destination: dest   || 'Not specified',
-    type:        type   || 'Not specified',
-    budget:      budget || 'Not specified',
-    message:     msg    || 'No message provided'
-  };
-
+let fb = null;
+(async function () {
   try {
-    // 1. Send email
-    await emailjs.send('service_rijmnsv', 'template_20g010c', params);
+    const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
+    const { getFirestore, collection, addDoc, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+    fb = { db: getFirestore(initializeApp(S.firebase, 'tn-site')), collection, addDoc, serverTimestamp };
+  } catch (e) { console.log('Firebase load error:', e.message); }
+})();
+const setMsg = (t, c) => { const m = $('fMsg'); m.textContent = t; m.className = 'msg ' + (c || ''); };
 
-    // 2. Save to Firebase
-    if(window._db && window._addDoc && window._collection){
-      await window._addDoc(window._collection(window._db,'inquiries'),{
-        ...params,
-        status:'new',
-        createdAt: window._serverTimestamp ? window._serverTimestamp() : new Date().toISOString()
+$('inqForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  if ($('fWeb').value) return;                                   // honeypot
+  const d = inquiryData();
+  if (!d.name) { setMsg('Enter your name so we know who to reply to.', 'err'); $('fName').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { setMsg('Enter a valid email address, for example name@email.com.', 'err'); $('fEmail').focus(); return; }
+  if (!$('fConsent').checked) { setMsg('Please tick the box so we can share your inquiry with the tour operator.', 'err'); return; }
+  const btn = $('fSend'); btn.disabled = true; btn.textContent = 'Sending…'; setMsg('');
+  // Same fields the admin panel already reads. The last three are placeholders for forwarding to the operator later.
+  const params = { name: d.name, email: d.email, destination: INTEREST[d.interest], type: 'Tunisia tour inquiry', budget: $('fGroup').value, message: d.message };
+  let mailOk = false, saveOk = false;
+  try { await emailjs.send(S.emailjs.service, S.emailjs.template, params); mailOk = true; } catch (e) { console.log('EmailJS error:', e); }
+  if (fb) {
+    try {
+      await fb.addDoc(fb.collection(fb.db, 'inquiries'), {
+        ...params, status: 'new', createdAt: fb.serverTimestamp(), source: 'site-v1',
+        phone: $('fPhone').value.trim(), country: $('fCountry').value, region: $('fRegion').value.trim(), consent: true,
+        wishlist: d.wish.map((w) => w.n + ' (' + w.gov + ')'),
+        partner: S.operator.name, couponCode: null, redirectUrl: null
       });
-    }
-
-    // 3. Success UI
-    document.getElementById('formSuccess').style.display = 'block';
-    setTimeout(()=> document.getElementById('formSuccess').style.display='none', 6000);
-    ['fname','lname','femail','fmsg'].forEach(id => document.getElementById(id).value='');
-    document.getElementById('fdest').value='';
-    document.getElementById('ftype').value='';
-    document.getElementById('fbudget').value='';
-
-  } catch(e){
-    // Fallback to WhatsApp
-    const waMsg = encodeURIComponent(`New Inquiry\nName: ${params.name}\nEmail: ${email}\nDestination: ${params.destination}\nType: ${params.type}\nBudget: ${params.budget}\nMessage: ${params.message}`);
-    window.open(`https://wa.me/21656977718?text=${waMsg}`,'_blank');
-    alert('Email failed — opening WhatsApp as backup.');
+      saveOk = true;
+    } catch (e) { console.log('Firestore error:', e); }
   }
+  if (mailOk || saveOk) {
+    const first = esc(d.name.split(/\s+/)[0]);
+    $('formBox').innerHTML = '<div class="thanks" style="background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px;"><h3>Thank you, ' + first + '.</h3><p>We have your inquiry. We will pass it to ' + esc(S.operator.name) + ' and come back to you by email at <b>' + esc(d.email) + '</b> with your quote.</p>' +
+      '<a class="btn ghost" target="_blank" rel="noopener" href="' + waLink('Hello, I just sent an inquiry on your website. My name is ' + d.name + '.') + '">Message us on WhatsApp</a></div>';
+  } else {
+    btn.disabled = false; btn.textContent = 'Send my inquiry';
+    setMsg('The inquiry did not send. Use the WhatsApp button and we will get your details there.', 'err');
+  }
+});
 
-  btn.textContent = 'Send Inquiry ›';
-  btn.disabled = false;
-}
+/* ---------- start ---------- */
+buildMap(); renderOdyssey(); refreshWish(); renderPanel(null);
+})();
 </script>
-
 </body>
-</html>
 </html>
